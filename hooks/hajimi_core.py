@@ -369,26 +369,14 @@ def resolve_chat_webp(right_state: str, mode: str, cfg: dict[str, Any], el: dict
             cand = f"assets/states/chat-focused-{mode}.webp"
             if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
                 return cand
-    if right_state == "idle":
-        tod = resolve_time_bucket(cfg)
-        if mode == "light":
-            if tod == "dawn":
-                cand = "assets/states/chat-idle-dawn-light.webp"
-                if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
-                    return cand
-            elif tod == "sunset":
-                cand = "assets/states/chat-idle-sunset-light.webp"
-                if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
-                    return cand
-        else:
-            if tod == "sunset":
-                cand = "assets/states/chat-idle-sunset-dark.webp"
-                if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
-                    return cand
-            elif tod == "latenight":
-                cand = "assets/states/chat-idle-latenight-dark.webp"
-                if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
-                    return cand
+    tod = resolve_time_bucket(cfg)
+    if tod in ("dawn", "sunset", "latenight"):
+        cand_state = f"assets/states/chat-{right_state}-{tod}-{mode}.webp"
+        if os.path.isfile(os.path.join(PLUGIN_ROOT, cand_state)):
+            return cand_state
+        cand_tod = f"assets/states/chat-idle-{tod}-{mode}.webp"
+        if os.path.isfile(os.path.join(PLUGIN_ROOT, cand_tod)):
+            return cand_tod
     return f"assets/states/chat-{right_state}-{mode}.webp"
 
 
