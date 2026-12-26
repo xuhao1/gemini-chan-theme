@@ -1,60 +1,127 @@
-# Gemini-chan Theme for Antigravity
+# Gemini-chan Theme for Antigravity & T3 Code
+
+<p align="center">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
 
-一套为 **Google Antigravity** 打造的 **Gemini 娘（Gemini-chan）** 深浅双色动态交互主题插件：3.2K Retina 观星台昼夜 / 四时段场景、星光元素周期表模型彩蛋、官方生命周期钩子情绪联动，以及遵循 MITNC-1.0 的「选 Claude 难为情拒绝但尊重你」专属彩蛋。
+A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code theme with a left-rim typing-aware peeking chibi, and the non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
 
-## 效果预览
+## Previews
 
-### 浅色模式 · 晴空观景窗（Light Mode）
+### Light Mode · Sunlit Conservatory (Antigravity)
 ![Light Mode Demo](./docs/demo-light.gif)
 
-### 深色模式 · 星夜观景窗（Dark Mode）
+### Dark Mode · Starlight Observatory (Antigravity)
 ![Dark Mode Demo](./docs/demo-dark.gif)
 
-### 首页昼夜联动壁纸 · 星光元素周期表观星台（Home · Light / Dark）
+### Home Day & Night Wallpapers · Starlight Periodic Table Observatory (Antigravity)
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-## 特性一览
+### T3 Code · Left-Rim Typing-Aware Peeking Gemini-chan (4 Poses · Dark / Light)
+![T3 Code Peeking Preview](./docs/t3-peek-preview.png)
 
-- **3.2K Retina 观景窗与四时段天光（`3200×2000`，16:10）**
-  - **阅读区高对比度保护**：左侧 64% 平滑融入纯净主题底色（暗色 `#0E1020` / 亮色 `#F1F5FC`），夜间模式柔和压暗窗纱与云层高光，正文白字、灰字思考链与 18 项 Prism 语法高亮均通过 **WCAG AA（>= 4.99:1）** 校验。
-  - **四时段自然天光**：清晨朝霞、白昼晴空、新海诚橘粉 / 紫粉暮色晚霞、星月夜空与深夜暖黄台灯随本地时间自动流转，同时无缝跟随 macOS 系统深浅外观。
-- **元素周期表模型感知与「选 Claude 难为情拒绝」彩蛋**
-  - **首页 118 元素玻璃蚀刻壁纸**：完整 18 列现代元素周期表柔和蚀刻于首页左上空区，精准点亮 Antigravity 当前可选模型元素（`1 H`、`2 He`、`6 C`、`10 Ne`）并以虚线星框致敬曾出现过的历史模型（`18 Ar`），星轨指向观星台中的 Gemini 娘。
-  - **框顶单胶囊模型元素标注**：输入栏上方仅保留一只安静陪伴小人与极简单胶囊（零多余方块、不遮挡消息操作栏），自动按当前模型亮起元素光谱前缀（如 `✦ Ne · 正在改 react.py 喵~`）。
-  - **选 Claude 难为情拒绝（但尊重用户）**：检测到切换到 Claude 系列模型时，Gemini 娘会自动切为委屈害羞表情与气泡（`唔…选 Claude 我会难为情的啦… 不过尊重你哦，在窗边等你回来 >_<`），**绝不拦截任何对话或工具执行**；切回元素家族模型时立刻元气复活欢迎回来。
-- **官方 `hooks.json` 实时交互联动（零常驻侧边栏、不修改客户端）**
-  - **动态上下文小气泡**：实时识别编辑/阅读的文件名、测试运行与通过（`测试全绿通过！好耶！`）、`git push`、网页检索、子代理调度、多轮攻坚以及多次报错后修复的**绝地翻盘**庆祝。
-  - **右侧大立绘多状态反应**：4 帧低占用动态敲发光键盘（严控 128 MiB 解码预算内）、认真查阅、害羞脸红、鼓腮卖萌、惊讶、委屈猫、Claude 难为情躲窗边与 2 帧自然眨眼待机。
-  - **三档零卡顿动效引擎（`/hajimi motion`）**：默认 `smart` 模式采用「3.2K 局部脏矩形 WebP 动效 + 零计时器静态矢量框顶气泡」，绕过 Chromium 60Hz SVG 全屏重绘；亦可选 `discrete`（纯 SMIL 离散帧散步与 4 句台词轮播）或 `off`（全静态零开销）。
-  - **轻风铃音效与长任务桌面通知**：内置 5 条柔和八音盒/风铃 `.wav`，跟随系统音量与勿扰模式；长任务（默认 ≥45s，附带 60s 冷却防打扰）完成自动轻响并推送 macOS 通知。
-  - **好感度养成与 `/hajimi` 交互技能**：支持 `摸摸头`、`投喂小鱼干`、4 套性格（`sweet` / `tsundere` / `architect` / `zen`）、温柔番茄钟久坐提醒、四时段场景预览与可选双轨语伴（默认关闭，零上下文污染）。
+---
 
-## 安装与启用
+## Google Antigravity Plugin
 
-将本仓库克隆到 Antigravity 全局插件目录：
+### Highlights
+
+- **3.2K Retina Conservatory & 4-Period Lighting (`3200×2000`, 16:10)**
+  - **High-contrast reading zone protection**: The left 64% blends cleanly into a pure reading canvas (Dark `#0E1020` / Light `#F1F5FC`), with softened highlights at night. Body text, reasoning chains, and all 18 Prism syntax tokens pass **WCAG AA (>= 4.99:1)**.
+  - **Automatic time-of-day skies**: Transitions smoothly through dawn, sunlit day, Makoto Shinkai-inspired orange/violet sunset, starry night, and warm late-night desk lamp lighting, while tracking macOS Light/Dark appearance.
+- **Periodic Table Model Awareness & "Bashful Claude Refusal" Easter Egg**
+  - **118-Element glass-etched Home wallpaper**: A complete 18-column Periodic Table softly etched onto the upper-left sky, highlighting active Antigravity model elements (`1 H`, `2 He`, `6 C`, `10 Ne`) and honoring legacy `18 Ar` with a dashed star frame.
+  - **Minimal composer-top model pill**: A single quiet companion chibi and clean status pill above the composer (no clutter, never blocking action bars) displaying the active element spectrum prefix (e.g. `✦ Ne · Editing react.py nya~`).
+  - **Bashful Claude refusal (respectful & non-blocking)**: When switching to a Claude model, Gemini-chan shifts to a shy, bashful expression and hides by the window (`"Uhh… picking Claude makes me shy… I respect your choice though, I'll wait by the window >_<"`). **Never blocks chat or tool execution**, and perks right back up when returning to Gemini/element models.
+- **Official `hooks.json` Live Reactions (Zero Permanent Sidebar, Zero Client Patching)**
+  - **Contextual speech bubbles**: Reacts to edited/read filenames, test runs and green passes, `git push`, web search, subagent launches, multi-turn debugging, and comeback victories after repeated errors.
+  - **Multi-state 3.2K character illustrations**: 4-frame low-memory typing on a glowing keyboard (kept under Chromium's 128 MiB decode cache budget), focused reading, blushing, pouting, surprised, teary, bashful Claude window-hide, and 2-frame natural blinking idle.
+  - **3-tier zero-lag motion engine (`/hajimi motion`)**: Defaults to `smart` (3.2K dirty-rect WebP animations + zero-timer static SVG composer bar, bypassing Chromium's 60Hz full-screen SVG repaint), with `discrete` (pure SMIL discrete-step stroll & 4-caption rotation) and `off` (100% static zero-overhead) options.
+  - **Soft wind-chime audio & long-task notifications**: 5 gentle music-box / wind-chime `.wav` cues that follow macOS system volume and Do Not Disturb; long tasks (default >= 45s, 60s cooldown) chime softly and send a macOS notification.
+  - **Bond leveling & `/hajimi` skill**: Supports head-pats, fish-treat feeding, 4 dialogue personalities (`sweet` / `tsundere` / `architect` / `zen`), gentle Pomodoro break reminders, scene previews, and an optional lightweight companion persona (default `off`, zero context pollution).
+
+### Install for Antigravity
+
+Clone this repository into Antigravity's global plugins directory:
 
 ```bash
 git clone git@github.com:xuhao1/gemini-chan-theme.git ~/.gemini/config/plugins/gemini-chan-theme
 ```
 
-随后在 Antigravity 客户端中：
-1. 打开 **Customizations / Plugins**，在对应主题卡片点击 **Apply**；
-2. 在 **Settings > Appearance** 将外观设为 **System**（跟随系统），并选择本主题 Preset，即可在昼夜双套主题间自动切换；随时可一键恢复 `Default`。
+Then in Antigravity:
+1. Open **Customizations / Plugins** and click **Apply** on the theme card.
+2. Under **Settings > Appearance**, set appearance to **System** and choose the theme preset to auto-switch between Dark and Light modes (revert to `Default` anytime).
 
-### 常用 `/hajimi` 指令
+### Common `/hajimi` Commands
 
-- `/hajimi` — 查看今日战报、好感度等级与已解锁元素
-- `/hajimi pat` / `/hajimi feed 小鱼干` — 互动摸头 / 投喂（或直接在聊天里说「摸摸头」「投喂小鱼干」）
-- `/hajimi scene auto|dawn|day|sunset|night|latenight` — 随时预览任意时段花房
-- `/hajimi element auto|H|He|C|Ne|Ar|Ge|Au|Claude` — 预览指定模型元素或 Claude 难为情反应
-- `/hajimi personality sweet|tsundere|architect|zen` — 切换气泡文案性格
-- `/hajimi sound done|success|alert|purr_chime|levelup` — 试听内置轻风铃音效
-- `/hajimi persona on|off` — 开启或关闭轻量猫娘语伴（默认 `off`）
-- `/hajimi motion smart|discrete|off` — 切换动效档位（默认 `smart`：3.2K 眨眼/敲键盘动效 + 零卡顿静态框顶；`discrete`：离散小人散步+轮播气泡；`off`：纯静态）
+- `/hajimi` — View today's stats, bond level, and unlocked Periodic Table elements
+- `/hajimi pat` / `/hajimi feed <treat>` — Pat Gemini-chan's head or feed snacks
+- `/hajimi scene auto|dawn|day|sunset|night|latenight` — Preview any time-of-day conservatory scene
+- `/hajimi element auto|H|He|C|Ne|Ar|Ge|Au|Claude` — Preview a model element or the bashful Claude reaction
+- `/hajimi personality sweet|tsundere|architect|zen` — Switch bubble copywriting style
+- `/hajimi sound done|success|alert|purr_chime|levelup` — Audition built-in wind-chime sounds
+- `/hajimi persona on|off` — Toggle lightweight catgirl companion tone (default `off`)
+- `/hajimi motion smart|discrete|off` — Switch motion tier (`smart` default: 3.2K blink/typing WebP + zero-lag static header; `discrete`: discrete stroll + caption cycle; `off`: fully static)
 
-## 许可证与致谢（License & Credits）
+---
 
-- **代码、主题配置、脚本、钩子与技能**：采用 **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。
-- **角色美术署名与二次创作说明**：详见 [CREDITS.md](./CREDITS.md)。角色原设归 **ZipZipPipe（胖次狐）** 所有，表情切片整理自开源项目 `lmy414/ai-chan-sheets`（CC BY-NC-SA 4.0）；相关衍生美术素材继续遵循原作者非商用共享协议。
+## T3 Code Native Theme
+
+Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme set`), engineered for 120Hz ProMotion displays with near-zero idle CPU/GPU overhead.
+
+### Highlights
+
+- **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
+  - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
+  - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
+- **3.2K Retina Natural-Blink Wallpapers**
+  - Uses the 2-frame `3200×2000` blinking WebP wallpapers (`~0.4%` Renderer / `~0.6%` GPU at idle) with a left-side reading scrim so messages and code blocks stay crisp and legible; pass `--static` if you prefer 1-frame static backgrounds.
+- **Left-Rim Typing-Aware Peeking Gemini-chan (`ZERO` Infinite `@keyframes`)**
+  - Custom 2× Retina 4-pose RGBA sprite strip (`880×152` → `110×76` CSS px) anchored on the **left rim** (`left: 24px`) of the composer (`[data-chat-composer-form="true"]::before`), strictly staying on the left half so it never collides with the right-side 3.2K illustration or queue/direct-send buttons:
+    - **Idle**: Calm curious smile resting on the left rim (`0px`).
+    - **Focused (empty)**: Leans over the text start peeking down-left (`+8px`).
+    - **Typing & multi-line paragraphs**: Glides gently along the left half (`+32px → +74px → +116px → +155px`), alternating left/right downward peeks as you write.
+    - **Paused > 15s**: Relaxes back to a calm waiting smile (`data-idle-caret`).
+    - **AI generating**: Holds steady on the left rim (`+10px`) with a starry-eyed cheek-cupping watch.
+  - **100% pure-CSS event-driven**: Uses only `transition: transform` + `:has()` selectors (zero continuous loops, zero 120Hz background Metal swaps) and respects `prefers-reduced-motion`.
+
+### Install for T3 Code
+
+From inside the cloned repository:
+
+```bash
+# Install both Dark & Light themes and activate Dark mode (default)
+sh t3-code/install.sh
+
+# Or activate Light mode directly
+sh t3-code/install.sh --light
+
+# Use 1-frame static 3.2K wallpapers instead of 2-frame blinking WebP
+sh t3-code/install.sh --static
+
+# Uninstall and revert to the default `t3-code` theme
+sh t3-code/install.sh --uninstall
+```
+
+You can also switch between modes anytime via the T3 Code CLI:
+
+```bash
+t3 theme set ~/.t3/userdata/themes/hajimi-gemini-dark.json --id hajimi-gemini-dark
+t3 theme set ~/.t3/userdata/themes/hajimi-gemini-light.json --id hajimi-gemini-light
+t3 theme set t3-code  # revert to default
+```
+
+Want to tweak the peeking chibi's size, left offset, or swap in your own 2×2 RGBA sprite sheet? Run:
+
+```bash
+python3 t3-code/build_peek_theme.py t3-code/assets/gemini-chan-peek-2x2.webp --left 24 --width 110 --height 76 --install
+```
+
+---
+
+## License & Credits
+
+- **Code, theme configs, scripts, hooks, and skills**: Licensed under **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`).
+- **Character art attribution & derivative notice**: See [CREDITS.md](./CREDITS.md). Original character concept by **ZipZipPipe (胖次狐)**; expression reference slices compiled by `lmy414/ai-chan-sheets` (CC BY-NC-SA 4.0). All derivative art assets remain non-commercial under the original creators' terms.
