@@ -6,7 +6,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
 
-A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code 9-scene full-action observatory companion, and the non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
+A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code **3-Character 27-Scene High-FPS Animated Trio** (*Gemini-chan · Claude-ojousama · White-Dragon GPT-chan*) running 20–24 FPS character action + 60 FPS GPU Live2D breathing & ambient VFX from a single static `8064×8064` GPU-resident Retina atlas, and Antigravity's non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
 
 ## Previews
 
@@ -19,11 +19,11 @@ A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme s
 ### Home Day & Night Wallpapers · Starlight Periodic Table Observatory (Antigravity)
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-### T3 Code · 9-Scene Full-Action Starlight Observatory (Dark)
-![T3 Code Dark 9-Scene Gallery](./docs/t3-scenes-dark.jpg)
+### T3 Code · 3-Character 27-Scene Animated Trio (Dark)
+![T3 Code Dark 3-Character Trio](./docs/t3-3chars-dark.jpg)
 
-### T3 Code · 9-Scene Full-Action Sunlit Conservatory (Light)
-![T3 Code Light 9-Scene Gallery](./docs/t3-scenes-light.jpg)
+### T3 Code · 3-Character 27-Scene Animated Trio (Light)
+![T3 Code Light 3-Character Trio](./docs/t3-3chars-light.jpg)
 
 ---
 
@@ -79,32 +79,36 @@ Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme 
 - **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
   - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
   - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
-- **Single Main Right-Side Character · Animated 9-Scene Full-Resolution Atlas (`3×3` `3072×4608` × 2 Frames)**
-  - No composer-top peeking chibi blocking chat messages — only **one** seamless right-side observatory Gemini-chan rendered behind the chat (`isolation: isolate` + `z-index: -1` + soft left-edge feather mask), paired with a sleek non-blocking top-right status pill (auto-hidden on narrow panes `<= 1120px`).
-  - Packs **9 full-action `1024×1536` native Retina scenes × 2 hand-drawn keyframes** (`cwebp -q 90 -m 6 -sharp_yuv` + `webpmux`, `~5.0 MB`, `108 MiB` decoded — strictly inside Chromium's `128 MiB` GPU decode cache!) so every hair strand stays razor-sharp while every scene is genuinely alive (alternating typing hands, waving arm, swiping hologram, levitating crystal + wink, writing stylus, serene tea blink, blueprint scanline, pulsing warning orb, twinkling stars), paired with active-only pure-opacity GPU UI VFX (breathing starlight composer halo + header aurora beam; `~1.5%` GPU idle / `~4.6%` GPU active).
+- **3-Character 27-Scene High-FPS Static GPU-Resident Atlas (`8064×8064` STATIC WebP, `248.1 MiB < 256 MiB` GPU Cache)**
+  - No composer-top peeking chibi blocking chat messages — only **one** seamless right-side companion rendered strictly behind messages (`isolation: isolate` + negative `z-index` stack), paired with a sleek non-blocking top-right status pill (auto-hidden on narrow panes `<= 1120px`).
+  - Automatically switches between **3 completely distinct characters, worlds, props, 20–24 FPS action loops, 60 FPS ambient VFX, and in-character dialogue** based on the active model selected in T3 Code's model picker:
+    - **Gemini-chan (哈基米猫娘)** *(Gemini / `1 H`, `2 He`, `6 C`, `10 Ne`, `18 Ar`, `32 Ge`)* — Starlight observatory (Dark) / Sunlit glass conservatory (Light), glowing RGB prism keyboard, holographic waveforms, energetic catgirl expressions, and 60 FPS drifting 4-point starlight sparkles.
+    - **Claude-ojousama (克劳德大小姐)** *(Claude / Opus / Sonnet / Haiku / Fable)* — Candlelit mahogany classical library (Dark) / Sunlit European conservatory library (Light), vintage ivory-brass mechanical typewriter, golden brass astrolabe, gilded sunburst tome, gold feather quill, wax-sealed scroll, gold-rimmed reading glasses, ruby-amber brass lantern, poised tsundere-aristocrat demeanor, and 60 FPS rising golden candle embers & autumn petals.
+    - **GPT-chan (白龙娘 · White Dragon)** *(GPT / Codex / Astra / Sol / Terra / Luna)* — Canonical pearl-white segmented dragon horns in her celestial cloud-top white marble pavilion under emerald aurora (Dark) / sunlit cloud-top ivory colonnade (Light), crystal water-mirror table, harp-like floating frost-glass light ribbons, six-petal geometric orbital matrix & crystal rosette, 3D floating architecture model, silver stabilizing barrier, cute floating blue-white cloud spirit mascot, and 60 FPS rising emerald-aqua aurora crystal motes.
+  - **20–24 FPS Character Motion + 60 FPS Live2D Breathing & VFX at `~3–5%` CPU/GPU**: Instead of CPU-heavy multi-frame animated WebPs (`45–62%` Renderer CPU at 12–24 FPS), packs **27 native full-resolution `1024×1536` base portraits + 27 bespoke 8-frame vertical action strips (`steps(8, jump-none)` @ 20–24 FPS with 2px GPU bilinear clamp gutter) + hand-drawn zero-ghosting natural anime blinks (`~125ms` every `4.1–4.7s`)** into ONE single-frame STATIC `8064×8064` WebP (`~13.1 MB`, `cwebp -q 86 -m 6 -sharp_yuv`, `248.1 MiB` decoded — decoded ONCE on GPU!). Verified in real macOS Chrome at **Renderer `4.0–5.1%` / GPU `3.1–4.1%`**.
 - **Zero-Intrusion Periodic Table Model Picker Skin & Automatic Element Spectrum (Pure CSS)**
-  - **Element Tile Model Button**: Automatically detects the active model via `[data-chat-provider-model-picker="true"][aria-label]` and stamps a miniature Periodic Table tile (`1 H`, `2 He`, `6 C`, `10 Ne`, `18 Ar`, `32 Ge`, `✦ GPT`, `✦ DS`, `♡`) onto the composer model trigger.
-  - **Live Spectral Color Sync**: Automatically shifts the status pill prefix (`✦ 10 Ne · 正在帮你敲代码...`), composer focus/working aura, header aurora bar, and hover borders to the active element's spectral palette (`Ne` neon magenta-violet, `C` sapphire cyan, `He` solar gold, `H` ice aqua, `Ar` royal lavender, `GPT` emerald, `Claude` warm blush).
-  - **Starlight Periodic Table Picker & Settings Badges**: Etches a crisp 18-column Periodic Table SVG watermark (highlighting `H / He / C / Ne / Ar / Ge`) inside `[data-model-picker-content]` without touching T3 Code's native search, virtual scrolling, or shortcuts, plus adds element badges to `[data-model-slug]` rows in Settings — and includes the non-blocking MITNC-1.0 bashful Claude caption Easter egg!
+  - **Element & Character Tile Model Button**: Automatically detects the active model via `[data-chat-provider-model-picker="true"][aria-label]` and stamps a miniature Periodic Table or character emblem (`1 H`, `2 He`, `6 C`, `10 Ne`, `18 Ar`, `32 Ge`, `☀ Claude`, `✦ GPT`, `✦ DS`) onto the composer model trigger.
+  - **Live Spectral Color & Persona Sync**: Automatically shifts the status pill prefix & character-voiced captions (`✦ 10 Ne · 正在帮你敲代码...` / `☀ Claude · 本小姐正在为你撰写代码...` / `✦ GPT · 交给我吧，正在编写代码...`), composer focus/working aura, header aurora bar, and hover borders to the active model's spectral palette (`Ne` neon magenta-violet, `C` sapphire cyan, `He` solar gold, `H` ice aqua, `Ar` royal lavender, `Claude` warm golden amber, `GPT` emerald mint) with zero manual configuration.
+  - **Starlight Periodic Table Picker & Settings Badges**: Etches a crisp 18-column Periodic Table SVG watermark (highlighting `H / He / C / Ne / Ar / Ge`) inside `[data-model-picker-content]` without touching T3 Code's native search, virtual scrolling, or shortcuts, and adds element/character badges to `[data-model-slug]` rows in Settings.
 
-| # | Scene & Action | Triggered T3 Code State |
-|---|---|---|
-| 1 | **Cozy Starlight Tea** (warm steaming teacup) | Default idle in active conversation |
-| 2 | **Coding Fever** (both hands typing on glowing prism keyboard) | AI working / generating (`Working`, `Stop generation`) |
-| 3 | **Holographic Console** (tapping midair diagnostic waveforms) | Terminal drawer open (idle or running tools) |
-| 4 | **Presenting Result** (floating crystal tablet & proud grin) | Assistant actively streaming reply (`[data-streaming]`) |
-| 5 | **Leaning In & Taking Notes** (stylus pen + crystal notebook) | User actively typing in composer or voice dictating |
-| 6 | **Cheek-Cupping Expectant Wait** (`:3` smile waiting for you) | Composer focused empty or paused thinking (`>15s`) |
-| 7 | **Architect Blueprint Review** (gold-rimmed glasses + blueprint) | Pending approval, plan confirmation, or user question drawer |
-| 8 | **Concerned Debugger** (folded ears + amber warning crystal) | Error banner, validation alert, or provider disconnect |
-| 9 | **Cheerful Starry Wave** (waving + hugging star plushie) | Fresh empty new thread, file drag-drop, or queued follow-up |
+| # | T3 Code Live State | Gemini-chan (Observatory) | Claude-ojousama (Classical Library) | GPT-chan (White Dragon · Cloud Pavilion) |
+|---|---|---|---|---|
+| 1 | Idle in active chat | Warm starlight teacup | Gilt porcelain afternoon tea & open tome | Translucent floral teacup & sleeping cloud spirit |
+| 2 | AI working / coding | Typing on glowing RGB prism keyboard | Composed typing on vintage brass typewriter | Playing harp-like frost-glass light ribbons |
+| 3 | Terminal / tool use | Swiping midair holographic waveforms | Spinning golden brass astrolabe + open tome | Rotating emerald 6-petal orbital crystal matrix |
+| 4 | Streaming reply | Presenting glowing crystal tablet | Presenting wax-sealed sunburst scroll | Presenting spinning emerald rosette & cloud spirit |
+| 5 | User typing / voice | Leaning in with stylus & crystal notebook | Listening with gold feather quill & leather journal | Leaning in tracing luminous frost-crystal scroll |
+| 6 | Focused empty / wait | Cheek-cupping `:3` expectant catgirl smile | Slightly tsundere side-glance over closed tome | Chin-rest smile poking the cute blue cloud spirit |
+| 7 | Approval / plan / ask | Gold glasses + starry architectural blueprint | Gold reading glasses drafting classical blueprint | Weaving floating 3D crystal pavilion architecture |
+| 8 | Error / alert | Folded ears + amber warning orb | Holding glowing ruby-amber lantern over sparks | Containing fractured crystal in silver barrier |
+| 9 | New thread / drop / queue | Waving + hugging star plushie | Graceful greeting wave + floating autumn petals | Warm open-palm welcome with cloud spirit |
 
 ### Install for T3 Code
 
 From inside the cloned repository:
 
 ```bash
-# Install both Dark & Light 9-scene themes and activate Dark mode (default)
+# Install both Dark & Light 3-character 27-scene themes and activate Dark mode (default)
 sh t3-code/install.sh
 
 # Or activate Light mode directly
@@ -122,10 +126,10 @@ t3 theme set ~/.t3/userdata/themes/hajimi-gemini-light.json --id hajimi-gemini-l
 t3 theme set t3-code  # revert to default
 ```
 
-Want to pack your own custom 9-scene `1024×1536` folder into a `3×3` T3 Code atlas? Run:
+Want to pack your own custom 3-character 27-scene folders into a `9×3` (`8064×4032`) T3 Code atlas? Run:
 
 ```bash
-python3 t3-code/build_atlas_theme.py dark /path/to/9-scenes --preview --install
+python3 t3-code/build_atlas_theme.py dark /path/to/gemini /path/to/claude /path/to/gpt --preview --install
 ```
 
 ---
