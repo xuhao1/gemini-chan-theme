@@ -6,7 +6,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
 
-一套为 **Google Antigravity** 与 **T3 Code** 打造的 **Gemini 娘（哈基米猫娘）** 深浅双色动态交互主题套件：3.2K Retina 观星台昼夜 / 四时段场景、星光元素周期表模型彩蛋、零卡顿低占用动效架构、Antigravity 官方生命周期钩子情绪联动、T3 Code 原生深浅主题与左侧趴框张望小人，以及遵循 MITNC-1.0 的「选 Claude 难为情拒绝但尊重你」专属彩蛋。
+一套为 **Google Antigravity** 与 **T3 Code** 打造的 **Gemini 娘（哈基米猫娘）** 深浅双色动态交互主题套件：3.2K Retina 观星台昼夜 / 四时段场景、星光元素周期表模型彩蛋、零卡顿低占用动效架构、Antigravity 官方生命周期钩子情绪联动、T3 Code 原生深浅 9 场景全动作观星台陪伴主题，以及遵循 MITNC-1.0 的「选 Claude 难为情拒绝但尊重你」专属彩蛋。
 
 ## 效果预览
 
@@ -19,8 +19,11 @@
 ### 首页昼夜联动壁纸 · 星光元素周期表观星台（Antigravity · Home）
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-### T3 Code · 左侧趴框张望小猫娘（4 姿态 · 深浅双色）
-![T3 Code Peeking Preview](./docs/t3-peek-preview.png)
+### T3 Code · 9 场景全动作星夜观星台（Dark）
+![T3 Code Dark 9-Scene Gallery](./docs/t3-scenes-dark.jpg)
+
+### T3 Code · 9 场景全动作晴空花房（Light）
+![T3 Code Light 9-Scene Gallery](./docs/t3-scenes-light.jpg)
 
 ---
 
@@ -69,37 +72,39 @@ git clone git@github.com:xuhao1/gemini-chan-theme.git ~/.gemini/config/plugins/g
 
 ## T3 Code 原生主题
 
-基于 T3 Code 原生主题系统（`~/.t3/userdata/themes/` 与 `t3 theme set`）深度定制，针对 macOS 120Hz ProMotion 屏幕做了零空转 GPU 优化。
+基于 T3 Code 原生主题系统（`~/.t3/userdata/themes/` 与 `t3 theme set`）深度定制，**零遮挡视野**且在 macOS 120Hz ProMotion 屏幕上实现 **0% 空转 GPU 占用**。
 
 ### 特性一览
 
 - **深浅双套原生主题（全部 61 项 WCAG 校验配色角色）**
   - **深色**：`hajimi-gemini-dark`（`哈基米猫娘 · 星夜`）
   - **浅色**：`hajimi-gemini-light`（`哈基米猫娘 · 晴空`）
-- **3.2K Retina 自然眨眼壁纸**
-  - 复用 `3200×2000` 2 帧眨眼 WebP 壁纸（待机实测 Renderer `~0.4%` / GPU `~0.6%`），搭配左侧柔和阅读渐变蒙层确保对话与代码块清晰锐利；亦可通过 `--static` 切换 1 帧纯静态壁纸。
-- **左侧趴输入框张望小猫娘（零无限 `@keyframes` 循环）**
-  - 专属 2× Retina 4 姿态透明精灵带（`880×152` → `110×76` CSS px），锚定在输入框**左上沿**（`left: 24px`），所有移动严格限定在左半边，绝不遮挡右侧 3.2K 大立绘或排队 / 直接发送按钮：
-    - **空闲未聚焦**：停在左侧边沿乖巧微笑探头（`0px`）。
-    - **聚焦等待输入**：探身向前朝左下张望你落笔（`+8px`）。
-    - **输入正文与多段换行**：顺着左半边轻柔滑移（`+32px → +74px → +116px → +155px`），交替朝左下 / 右下张望你写到哪里。
-    - **停顿思考 > 15s**：切回安心微笑等你（`data-idle-caret`）。
-    - **AI 生成回复中**：稳稳停在左沿（`+10px`），切换星星眼托腮专注围观。
-  - **100% 纯 CSS 事件驱动**：仅使用 `transition: transform` 与 `:has()` 状态选择器，无任何后台 120Hz 空转重绘，并完整响应 `prefers-reduced-motion`。
+- **单一主角色 · 9 套全动作高清场景（`3×3` `3072×4608` 图集）**
+  - 不再在输入框上方放置遮挡对话文字的趴框小人，只保留右侧**一位**自然融入观星台窗景的主角色（通过 `isolation: isolate` + `z-index: -1` + 左侧平滑羽化蒙层渲染在正文底层，绝不遮挡任何消息或按钮），并搭配右上角极简毛玻璃状态胶囊（窄分屏 `<= 1120px` 自动隐藏）。
+  - 每套主题单文件 `<themeId>.webp` 内置 **9 张 `1024×1536` 原生高清全动作插画**（仅 `~2.1 MB`，解码显存 `56.6 MiB`，远低于 Chromium `128 MiB` GPU 缓存上限），纯 CSS `:has()` 实时瞬切，**零无限 `@keyframes` 循环**：
+
+| 序号 | 场景与动作 | 触发的 T3 Code 实时状态 |
+|---|---|---|
+| 1 | **闲暇星光茶歇**（双手捧热茶微微笑） | 常规对话待机 |
+| 2 | **发光键盘敲代码**（双手飞敲霓虹键盘+星光粒子） | AI 正在干活 / 生成中（`Working` / `Stop generation`） |
+| 3 | **全息终端排查**（抬手划动悬浮波形与数据柱） | 终端抽屉展开（待机或运行工具） |
+| 4 | **星光结晶成果展示**（托起发光晶板灿烂微笑） | AI 正在流式输出正文回复（`[data-streaming]`） |
+| 5 | **倾身记笔记**（执星光笔伏案认真记录） | 用户正在输入提示词或语音听写中 |
+| 6 | **托腮乖巧等你**（双手托腮 `:3` 期待猫猫笑） | 点击空输入框或输入停顿思考（`>15s`） |
+| 7 | **架构师审方案**（金丝眼镜 + 展开星图蓝图） | 等待审批、确认方案或弹窗提问 |
+| 8 | **焦急排查报错**（折耳捧起琥珀色预警晶球） | 报错横幅、校验提示或连接断开 |
+| 9 | **元气挥手迎新**（扬手撒星尘 + 抱星星抱枕） | 全新空白对话、拖拽附件或排队追问 |
 
 ### T3 Code 安装与切换
 
 在克隆好的仓库目录中一键安装：
 
 ```bash
-# 同时安装深浅两套主题并立即启用深色模式（默认）
+# 同时安装深浅两套 9 场景主题并立即启用深色模式（默认）
 sh t3-code/install.sh
 
 # 安装并直接启用浅色模式
 sh t3-code/install.sh --light
-
-# 使用 1 帧纯静态 3.2K 壁纸替代 2 帧眨眼壁纸
-sh t3-code/install.sh --static
 
 # 卸载并一键恢复默认 t3-code 主题
 sh t3-code/install.sh --uninstall
@@ -113,10 +118,10 @@ t3 theme set ~/.t3/userdata/themes/hajimi-gemini-light.json --id hajimi-gemini-l
 t3 theme set t3-code  # 恢复默认主题
 ```
 
-如需自定义趴框小人尺寸、左边距，或替换自己的 2×2 RGBA 精灵图，可直接重新构建：
+如需用自己的 9 张 `1024×1536` 场景图重新打包 `3×3` 图集：
 
 ```bash
-python3 t3-code/build_peek_theme.py t3-code/assets/gemini-chan-peek-2x2.webp --left 24 --width 110 --height 76 --install
+python3 t3-code/build_atlas_theme.py dark /path/to/9-scenes --preview --install
 ```
 
 ---

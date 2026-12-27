@@ -1,12 +1,10 @@
 #!/usr/bin/env sh
-# Install or uninstall Gemini-chan (哈基米猫娘) native themes for T3 Code.
+# Install or uninstall Gemini-chan (哈基米猫娘) 9-scene native themes for T3 Code.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 THEMES_DIR="${T3_THEMES_DIR:-$HOME/.t3/userdata/themes}"
 ACTIVE_MODE="dark"
-STATIC_BG=0
 ACTIVATE=1
 UNINSTALL=0
 
@@ -14,13 +12,12 @@ usage() {
   cat <<'EOF'
 Usage: sh t3-code/install.sh [options]
 
-Install paired Dark (星夜) & Light (晴空) Gemini-chan themes for T3 Code,
-complete with 3.2K Retina wallpapers and the left-rim typing-aware peeking chibi.
+Install paired Dark (星夜) & Light (晴空) Gemini-chan 9-scene full-action themes
+for T3 Code (3x3 Retina atlas, zero text-blocking overlays, zero-keyframe low-CPU).
 
 Options:
   --dark          Install both themes and activate Dark mode (default)
   --light         Install both themes and activate Light mode
-  --static        Use 1-frame static 3.2K wallpapers instead of 2-frame blinking WebP
   --no-activate   Copy theme files only without running `t3 theme set`
   --dir <path>    Override T3 themes directory (default: ~/.t3/userdata/themes)
   --uninstall     Remove installed Gemini-chan themes and restore default `t3-code`
@@ -32,7 +29,6 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --dark) ACTIVE_MODE="dark" ;;
     --light) ACTIVE_MODE="light" ;;
-    --static) STATIC_BG=1 ;;
     --no-activate) ACTIVATE=0 ;;
     --uninstall) UNINSTALL=1 ;;
     --dir)
@@ -76,13 +72,8 @@ if [ "$UNINSTALL" -eq 1 ]; then
   exit 0
 fi
 
-if [ "$STATIC_BG" -eq 1 ]; then
-  BG_DARK="$REPO_ROOT/assets/states/chat-idle-static-dark.webp"
-  BG_LIGHT="$REPO_ROOT/assets/states/chat-idle-static-light.webp"
-else
-  BG_DARK="$REPO_ROOT/assets/states/chat-idle-dark.webp"
-  BG_LIGHT="$REPO_ROOT/assets/states/chat-idle-light.webp"
-fi
+BG_DARK="$SCRIPT_DIR/assets/hajimi-gemini-dark-atlas.webp"
+BG_LIGHT="$SCRIPT_DIR/assets/hajimi-gemini-light-atlas.webp"
 
 for req in \
   "$SCRIPT_DIR/hajimi-gemini-dark.json" \
@@ -101,7 +92,7 @@ cp "$SCRIPT_DIR/hajimi-gemini-light.json" "$THEMES_DIR/hajimi-gemini-light.json"
 cp "$BG_DARK" "$THEMES_DIR/hajimi-gemini-dark.webp"
 cp "$BG_LIGHT" "$THEMES_DIR/hajimi-gemini-light.webp"
 
-echo "Installed Gemini-chan Dark & Light themes into $THEMES_DIR"
+echo "Installed Gemini-chan 9-scene Dark & Light themes into $THEMES_DIR"
 
 if [ "$ACTIVATE" -eq 1 ] && [ -n "$T3_CLI" ]; then
   if [ "$ACTIVE_MODE" = "light" ]; then

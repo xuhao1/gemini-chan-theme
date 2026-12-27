@@ -6,7 +6,7 @@
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
 
-A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code theme with a left-rim typing-aware peeking chibi, and the non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
+A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code 9-scene full-action observatory companion, and the non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
 
 ## Previews
 
@@ -19,8 +19,11 @@ A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme s
 ### Home Day & Night Wallpapers · Starlight Periodic Table Observatory (Antigravity)
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-### T3 Code · Left-Rim Typing-Aware Peeking Gemini-chan (4 Poses · Dark / Light)
-![T3 Code Peeking Preview](./docs/t3-peek-preview.png)
+### T3 Code · 9-Scene Full-Action Starlight Observatory (Dark)
+![T3 Code Dark 9-Scene Gallery](./docs/t3-scenes-dark.jpg)
+
+### T3 Code · 9-Scene Full-Action Sunlit Conservatory (Light)
+![T3 Code Light 9-Scene Gallery](./docs/t3-scenes-light.jpg)
 
 ---
 
@@ -69,37 +72,39 @@ Then in Antigravity:
 
 ## T3 Code Native Theme
 
-Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme set`), engineered for 120Hz ProMotion displays with near-zero idle CPU/GPU overhead.
+Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme set`), engineered for **zero text-blocking clutter** and **0% idle GPU overhead** on 120Hz ProMotion displays.
 
 ### Highlights
 
 - **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
   - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
   - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
-- **3.2K Retina Natural-Blink Wallpapers**
-  - Uses the 2-frame `3200×2000` blinking WebP wallpapers (`~0.4%` Renderer / `~0.6%` GPU at idle) with a left-side reading scrim so messages and code blocks stay crisp and legible; pass `--static` if you prefer 1-frame static backgrounds.
-- **Left-Rim Typing-Aware Peeking Gemini-chan (`ZERO` Infinite `@keyframes`)**
-  - Custom 2× Retina 4-pose RGBA sprite strip (`880×152` → `110×76` CSS px) anchored on the **left rim** (`left: 24px`) of the composer (`[data-chat-composer-form="true"]::before`), strictly staying on the left half so it never collides with the right-side 3.2K illustration or queue/direct-send buttons:
-    - **Idle**: Calm curious smile resting on the left rim (`0px`).
-    - **Focused (empty)**: Leans over the text start peeking down-left (`+8px`).
-    - **Typing & multi-line paragraphs**: Glides gently along the left half (`+32px → +74px → +116px → +155px`), alternating left/right downward peeks as you write.
-    - **Paused > 15s**: Relaxes back to a calm waiting smile (`data-idle-caret`).
-    - **AI generating**: Holds steady on the left rim (`+10px`) with a starry-eyed cheek-cupping watch.
-  - **100% pure-CSS event-driven**: Uses only `transition: transform` + `:has()` selectors (zero continuous loops, zero 120Hz background Metal swaps) and respects `prefers-reduced-motion`.
+- **Single Main Right-Side Character · 9 Full-Action Retina Scenes (`3×3` `3072×4608` Atlas)**
+  - No composer-top peeking chibi blocking chat messages — only **one** seamless right-side observatory Gemini-chan rendered behind the chat (`isolation: isolate` + `z-index: -1` + soft left-edge feather mask), paired with a sleek non-blocking top-right status pill (auto-hidden on narrow panes `<= 1120px`).
+  - Packs **9 full-action `1024×1536` illustrations** into each `<themeId>.webp` (`~2.1 MB`, only `56.6 MiB` decoded VRAM — well inside Chromium's `128 MiB` GPU cache), switching instantaneously via pure CSS `:has()` with **zero infinite `@keyframes`**:
+
+| # | Scene & Action | Triggered T3 Code State |
+|---|---|---|
+| 1 | **Cozy Starlight Tea** (warm steaming teacup) | Default idle in active conversation |
+| 2 | **Coding Fever** (both hands typing on glowing prism keyboard) | AI working / generating (`Working`, `Stop generation`) |
+| 3 | **Holographic Console** (tapping midair diagnostic waveforms) | Terminal drawer open (idle or running tools) |
+| 4 | **Presenting Result** (floating crystal tablet & proud grin) | Assistant actively streaming reply (`[data-streaming]`) |
+| 5 | **Leaning In & Taking Notes** (stylus pen + crystal notebook) | User actively typing in composer or voice dictating |
+| 6 | **Cheek-Cupping Expectant Wait** (`:3` smile waiting for you) | Composer focused empty or paused thinking (`>15s`) |
+| 7 | **Architect Blueprint Review** (gold-rimmed glasses + blueprint) | Pending approval, plan confirmation, or user question drawer |
+| 8 | **Concerned Debugger** (folded ears + amber warning crystal) | Error banner, validation alert, or provider disconnect |
+| 9 | **Cheerful Starry Wave** (waving + hugging star plushie) | Fresh empty new thread, file drag-drop, or queued follow-up |
 
 ### Install for T3 Code
 
 From inside the cloned repository:
 
 ```bash
-# Install both Dark & Light themes and activate Dark mode (default)
+# Install both Dark & Light 9-scene themes and activate Dark mode (default)
 sh t3-code/install.sh
 
 # Or activate Light mode directly
 sh t3-code/install.sh --light
-
-# Use 1-frame static 3.2K wallpapers instead of 2-frame blinking WebP
-sh t3-code/install.sh --static
 
 # Uninstall and revert to the default `t3-code` theme
 sh t3-code/install.sh --uninstall
@@ -113,10 +118,10 @@ t3 theme set ~/.t3/userdata/themes/hajimi-gemini-light.json --id hajimi-gemini-l
 t3 theme set t3-code  # revert to default
 ```
 
-Want to tweak the peeking chibi's size, left offset, or swap in your own 2×2 RGBA sprite sheet? Run:
+Want to pack your own custom 9-scene `1024×1536` folder into a `3×3` T3 Code atlas? Run:
 
 ```bash
-python3 t3-code/build_peek_theme.py t3-code/assets/gemini-chan-peek-2x2.webp --left 24 --width 110 --height 76 --install
+python3 t3-code/build_atlas_theme.py dark /path/to/9-scenes --preview --install
 ```
 
 ---
