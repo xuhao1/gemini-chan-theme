@@ -79,9 +79,9 @@ Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme 
 - **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
   - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
   - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
-- **Single Main Right-Side Character · 9 Full-Action Retina Scenes (`3×3` `3072×4608` Atlas)**
+- **Single Main Right-Side Character · Animated 9-Scene Full-Resolution Atlas (`3×3` `3072×4608` × 2 Frames)**
   - No composer-top peeking chibi blocking chat messages — only **one** seamless right-side observatory Gemini-chan rendered behind the chat (`isolation: isolate` + `z-index: -1` + soft left-edge feather mask), paired with a sleek non-blocking top-right status pill (auto-hidden on narrow panes `<= 1120px`).
-  - Packs **9 full-action `1024×1536` illustrations** into each `<themeId>.webp` (`~2.1 MB`, only `56.6 MiB` decoded VRAM — well inside Chromium's `128 MiB` GPU cache), switching instantaneously via pure CSS `:has()` with **zero infinite `@keyframes`**:
+  - Packs **9 full-action `1024×1536` native Retina scenes × 2 hand-drawn keyframes** (`cwebp -q 90 -m 6 -sharp_yuv` + `webpmux`, `~5.0 MB`, `108 MiB` decoded — strictly inside Chromium's `128 MiB` GPU decode cache!) so every hair strand stays razor-sharp while every scene is genuinely alive (alternating typing hands, waving arm, swiping hologram, levitating crystal + wink, writing stylus, serene tea blink, blueprint scanline, pulsing warning orb, twinkling stars), paired with active-only pure-opacity GPU UI VFX (breathing starlight composer halo + header aurora beam; `~1.5%` GPU idle / `~4.6%` GPU active):
 
 | # | Scene & Action | Triggered T3 Code State |
 |---|---|---|
