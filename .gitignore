@@ -5,3 +5,4 @@ mcp/.data/
 assets/cols/live-*.svg
 __pycache__/
 *.pyc
+node_modules/

@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { Register, ThemeSetArgs } from 'claude-code'
 import type { CharacterId, CompanionMood, CompanionState } from '../types'
 
-import { BACKDROPS } from './backdrops.js'
+import { backdropFor } from './backdrops.js'
 import { PALETTES } from './palettes.js'
 import { SOUNDS } from './sounds.js'
 import { STYLES } from './styles.js'
@@ -50,9 +50,17 @@ const MOOD_LINES: Record<CharacterId, Record<CompanionMood, string>> = {
     done: '写好了，请检阅结果✨',
     error: '遇到报错了？别慌，前辈来查！',
   },
+  deepseek: {
+    welcome: '新航线开启！今天去探索什么？',
+    idle: '海面很静，随时可以出发~',
+    listening: '正在记航海日志，请继续说~',
+    working: '咕噜咕噜，正在深潜写代码...',
+    done: '打捞上来啦，请过目✨',
+    error: '咦，撞到暗礁了，我来看看！',
+  },
 }
 
-const VALID_CHARS: readonly CharacterId[] = ['claude', 'gemini', 'gpt']
+const VALID_CHARS: readonly CharacterId[] = ['claude', 'gemini', 'gpt', 'deepseek']
 
 function isCharacterId(value: unknown): value is CharacterId {
   return typeof value === 'string' && VALID_CHARS.includes(value as CharacterId)
@@ -104,7 +112,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'hajimi',
-      description: 'Switch Hajimi AI-Chan theme (claude | gemini | gpt | panel | sound | band | off)',
+      description: 'Switch Hajimi AI-Chan theme (claude | gemini | gpt | deepseek | panel | sound | band | off)',
     })
 
     const savedChar = await $.store.get('character')
@@ -203,7 +211,7 @@ export const register: Register = on => {
     if (sub === 'off' || sub === 'clear') {
       await $.theme.clear()
       $.ui.status(undefined)
-      return { text: 'Cleared Hajimi theme look. Run /hajimi claude|gemini|gpt to re-enable.' }
+      return { text: 'Cleared Hajimi theme look. Run /hajimi claude|gemini|gpt|deepseek to re-enable.' }
     }
 
     const cur = await read($, companionAtom)
@@ -211,7 +219,7 @@ export const register: Register = on => {
     return {
       text: [
         `${b.badge} ${b.name} (${b.cnName}) — ${b.tagline}`,
-        'Commands: /hajimi claude | /hajimi gemini | /hajimi gpt | /hajimi panel | /hajimi sound [on|off] | /hajimi band [on|off] | /hajimi off',
+        'Commands: /hajimi claude | /hajimi gemini | /hajimi gpt | /hajimi deepseek | /hajimi panel | /hajimi sound [on|off] | /hajimi band [on|off] | /hajimi off',
       ].join('\n'),
     }
   })
@@ -221,7 +229,7 @@ export const register: Register = on => {
       return next(e)
     }
     const state = await read($, companionAtom)
-    const scene = BACKDROPS[state.character]
+    const scene = backdropFor(state.character, state.mood === 'working')
     const { Svg } = $.ui.resolve(e)
     return <Svg source={scene.source} alt={scene.alt} isInteractive />
   })
@@ -233,8 +241,7 @@ export const register: Register = on => {
     }
     const bundle = PALETTES[state.character]
     const { Box, Text, Button } = $.ui.resolve(e)
-    const nextChar: CharacterId =
-      state.character === 'claude' ? 'gemini' : state.character === 'gemini' ? 'gpt' : 'claude'
+    const nextChar = VALID_CHARS[(VALID_CHARS.indexOf(state.character) + 1) % VALID_CHARS.length] ?? 'claude'
 
     return (
       <Box flexDirection="row" justifyContent="space-between" alignItems="center" gap={1}>
@@ -285,7 +292,7 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column" gap={1} padding={1}>
         <Text bold>
-          {bundle.badge} Hajimi AI-Chan Trio · {bundle.cnName}
+          {bundle.badge} Hajimi AI-Chan · {bundle.cnName}
         </Text>
         <Text dimColor>{bundle.tagline}</Text>
         <Text>{state.statusText}</Text>
@@ -294,6 +301,7 @@ export const register: Register = on => {
           <Button label={state.character === 'claude' ? '● Claude大小姐' : 'Claude大小姐'} onPress={switchTo('claude')} />
           <Button label={state.character === 'gemini' ? '● 哈基米猫娘' : '哈基米猫娘'} onPress={switchTo('gemini')} />
           <Button label={state.character === 'gpt' ? '● 白龙娘' : '白龙娘'} onPress={switchTo('gpt')} />
+          <Button label={state.character === 'deepseek' ? '● DeepSeek 娘' : 'DeepSeek 娘'} onPress={switchTo('deepseek')} />
         </Box>
 
         <Box flexDirection="column" marginTop={1}>

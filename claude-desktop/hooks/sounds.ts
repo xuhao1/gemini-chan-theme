@@ -58,4 +58,22 @@ export const SOUNDS: Record<CharacterId, ThemeSound> = {
       click: { layers: [{ wave: 'sine', notes: ['G5', 'A5', 'C6'], attack: 0.004, release: 0.06, gain: 0.07 }] },
     },
   },
+  deepseek: {
+    ambience: {
+      reverb: 0.5,
+      layers: [
+        { wave: 'brown', drone: true, gain: 0.03, filter: { type: 'lowpass', hz: 220 } },
+        { wave: 'sine', notes: ['E4', 'B4', 'F#5', 'G#5'], scatter: 0.07, attack: 0.12, release: 2.8, gain: 0.026 },
+      ],
+    },
+    cues: {
+      send: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['E5', 'B5'], step: 0.06, attack: 0.008, release: 0.28, gain: 0.13 }] },
+      tool: { reverb: 0.2, layers: [{ wave: 'sine', notes: ['B4'], attack: 0.006, release: 0.16, gain: 0.075 }] },
+      compact: { reverb: 0.34, layers: [{ wave: 'bell', notes: ['B4', 'F#5', 'E5'], step: 0.085, attack: 0.012, release: 0.46, gain: 0.1 }] },
+      done: { reverb: 0.45, layers: [{ wave: 'bell', notes: ['E5', 'G#5', 'B5', 'F#6'], step: 0.075, attack: 0.01, release: 0.75, gain: 0.16 }] },
+      ask: { reverb: 0.3, layers: [{ wave: 'bell', notes: ['F#5', 'B5'], step: 0.09, attack: 0.01, release: 0.42, gain: 0.14 }] },
+      error: { reverb: 0.22, layers: [{ wave: 'triangle', notes: ['E4', 'D4'], step: 0.09, attack: 0.01, release: 0.34, gain: 0.14 }] },
+      click: { layers: [{ wave: 'sine', notes: ['B5', 'E6'], attack: 0.004, release: 0.06, gain: 0.07 }] },
+    },
+  },
 }

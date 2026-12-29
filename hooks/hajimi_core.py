@@ -34,7 +34,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "element_override": "auto",      # auto | H | He | C | Ne | Ar | Kr | Xe | Ge | Au | Li | Si | Cu | Pr
     "pomodoro_minutes": 45,          # 0 disables gentle break reminder
     "persona_chat": False,           # optional dual-track chat persona (default False = zero prompt pollution)
-    "motion": "smart",               # smart (3.2K WebP anim + 0-timer SVG) | discrete (SMIL discrete walk) | off (100% static)
+    "motion": "smart",               # smart (WebP anim + 0-timer SVG) | discrete (SMIL discrete walk) | off (100% static)
 }
 
 # Signature Periodic Table elements mapped to Antigravity / AI models
@@ -461,8 +461,8 @@ def approx_text_px(text: str, font_px: float = 11.5) -> int:
     return int(round(units * font_px))
 
 
-def load_chibi_uri() -> str:
-    p = os.path.join(SPRITES_DIR, "walk_1.webp")
+def load_chibi_uri(typing: bool = False) -> str:
+    p = os.path.join(SPRITES_DIR, "typing.webp" if typing else "idle.webp")
     with open(p, "rb") as f:
         return "data:image/webp;base64," + base64.b64encode(f.read()).decode("ascii")
 
@@ -569,7 +569,7 @@ def render_live_col_svg(
     el_sym = xml_escape(el["sym"])
     motion = str(cfg.get("motion", "smart") or "smart").lower()
     use_discrete = (motion == "discrete")
-    chibi_uri = load_chibi_uri()
+    chibi_uri = load_chibi_uri(not is_idle and st.get("last_right_state") == "typing")
 
     def build_pill_inner(txt: str, star_col: str, side: str = "right", twinkle: bool = False) -> str:
         """Compact side-mounted speech pill beside the chibi at y=804..826 (just above the composer rim,
@@ -657,7 +657,7 @@ def render_live_col_svg(
         idle_list.append(idle_list[0])
 
     if not use_discrete:
-        # smart / off mode: 0-timer static SVG (no SVGImageChromeClient 60Hz wakeups; 3.2K WebP handles motion in smart mode!)
+        # smart / off mode: 0-timer static SVG (no SVGImageChromeClient 60Hz wakeups; WebP handles motion in smart mode!)
         idle_pill = build_pill_inner(idle_list[0], pstar, side="right", twinkle=False)
         return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 920" preserveAspectRatio="xMidYMax meet">
   <style>

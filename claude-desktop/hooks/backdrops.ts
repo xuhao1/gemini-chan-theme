@@ -1,8 +1,9 @@
 import type { CharacterId } from '../types'
+import { ICONS } from './atlas.generated.js'
 
 // Pure-vector animated SVG backdrops for Claude Desktop & Mobile.
 // Dual-mode via prefers-color-scheme, pinned bottom-right emblems keeping center prose & composer unobstructed,
-// zero embedded images, zero external references, calm GPU-friendly slow motion, reduced-motion safe.
+// zero embedded images, zero external references, static ornament and a small atlas-derived companion.
 
 const CLAUDE_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
   <defs>
@@ -36,20 +37,6 @@ const CLAUDE_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16
       .petal { fill: #f4a259; fill-opacity: 0.26; }
       .ribbon { stroke: #f0b878; stroke-opacity: 0.20; }
       .mote { fill: #ffd28a; }
-    }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes floatMote {
-      0%, 100% { transform: translateY(0px); opacity: 0.22; }
-      50% { transform: translateY(-22px); opacity: 0.65; }
-    }
-    .astrolabe { transform-origin: 290px 300px; animation: spinSlow 90s linear infinite; }
-    .astrolabe-inner { transform-origin: 290px 300px; animation: spinRev 62s linear infinite; }
-    .m1 { animation: floatMote 9s ease-in-out infinite; }
-    .m2 { animation: floatMote 12s ease-in-out 2s infinite; }
-    .m3 { animation: floatMote 10.5s ease-in-out 4s infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .astrolabe, .astrolabe-inner, .m1, .m2, .m3 { animation: none; }
     }
   </style>
   <rect class="bg" width="1600" height="900"/>
@@ -127,18 +114,6 @@ const GEMINI_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16
       .star { fill-opacity: 0.56; }
       .dust { fill: #d0dcff; }
     }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes twinkle {
-      0%, 100% { transform: scale(0.92); opacity: 0.32; }
-      50% { transform: scale(1.12); opacity: 0.82; }
-    }
-    .ring-rot { transform-origin: 295px 305px; animation: spinSlow 84s linear infinite; }
-    .tw1 { transform-origin: 295px 305px; animation: twinkle 6.5s ease-in-out infinite; }
-    .tw2 { transform-origin: 170px 190px; animation: twinkle 8s ease-in-out 1.8s infinite; }
-    .tw3 { transform-origin: 418px 170px; animation: twinkle 7.2s ease-in-out 3.1s infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .ring-rot, .tw1, .tw2, .tw3 { animation: none; }
-    }
   </style>
   <rect class="bg" width="1600" height="900"/>
   <rect width="1600" height="900" fill="url(#gg-nebula)"/>
@@ -199,16 +174,6 @@ const GPT_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
       .horn { stroke: #d8f8f2; stroke-opacity: 0.34; }
       .mist { fill: #9cf5de; }
     }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes drift {
-      0%, 100% { transform: translateX(0px); opacity: 0.38; }
-      50% { transform: translateX(-18px); opacity: 0.72; }
-    }
-    .matrix { transform-origin: 292px 302px; animation: spinSlow 76s linear infinite; }
-    .aur { animation: drift 11s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .matrix, .aur { animation: none; }
-    }
   </style>
   <rect class="bg" width="1600" height="900"/>
   <rect width="1600" height="900" fill="url(#dg-aurora)"/>
@@ -239,7 +204,57 @@ const GPT_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
   </svg>
 </svg>`
 
-export const BACKDROPS: Record<CharacterId, { source: string; alt: string }> = {
+const DEEPSEEK_BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="ds-deep" cx="84%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#5bb6ff" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#3d7bff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#3d7bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ds-swell" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5bb6ff" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#5bb6ff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#7ce4ff" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bg { fill: #edf4fd; }
+    .arch { stroke: #4f86c6; stroke-opacity: 0.24; fill: none; }
+    .sonar { stroke: #1f78d8; stroke-opacity: 0.34; fill: none; }
+    .whale { fill: #2f74d0; fill-opacity: 0.2; stroke: #1f78d8; stroke-opacity: 0.36; }
+    .foam { fill: #3d8fe6; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0c1428; }
+      .arch { stroke: #a5cdff; stroke-opacity: 0.16; }
+      .sonar { stroke: #7cc4ff; stroke-opacity: 0.32; }
+      .whale { fill: #5bb6ff; fill-opacity: 0.18; stroke: #9bd6ff; stroke-opacity: 0.36; }
+      .foam { fill: #a5e0ff; }
+    }
+  </style>
+  <rect class="bg" width="1600" height="900"/>
+  <rect width="1600" height="900" fill="url(#ds-deep)"/>
+  <g class="arch" stroke-width="1.5">
+    <path d="M 1120 900 L 1120 300 Q 1345 90 1570 300 L 1570 900"/>
+    <path d="M 1150 900 L 1150 312 Q 1345 130 1540 312 L 1540 900"/>
+    <path d="M 1345 196 L 1345 560 M 1120 430 L 1570 430"/>
+  </g>
+  <path d="M 820 610 Q 960 570 1100 606 T 1380 602 T 1600 588 L 1600 690 Q 1460 720 1320 688 T 1040 694 T 820 700 Z" fill="url(#ds-swell)"/>
+  <svg x="1060" y="340" width="520" height="540" viewBox="0 0 520 540" preserveAspectRatio="xMaxYMax meet">
+    <g class="sonar" stroke-width="1.3">
+      <circle cx="292" cy="302" r="160" stroke-dasharray="4 10"/>
+      <circle cx="292" cy="302" r="112"/>
+      <circle cx="292" cy="302" r="64" stroke-dasharray="10 6"/>
+      <path d="M 292 122 L 292 482 M 112 302 L 472 302"/>
+    </g>
+    <path class="whale" stroke-width="1.6" stroke-linejoin="round" d="M 150 214 C 176 150 262 134 322 170 C 352 188 370 206 398 200 C 392 176 404 156 428 148 C 424 170 432 182 452 188 C 436 206 418 214 402 216 C 384 258 330 280 268 270 C 206 262 156 250 150 214 Z"/>
+    <circle class="foam" cx="152" cy="176" r="2.8" opacity="0.5"/>
+    <circle class="foam" cx="446" cy="250" r="3" opacity="0.55"/>
+    <circle class="foam" cx="188" cy="428" r="2.4" opacity="0.45"/>
+    <circle class="foam" cx="424" cy="414" r="2.6" opacity="0.5"/>
+  </svg>
+</svg>`
+
+const SCENES: Record<CharacterId, { source: string; alt: string }> = {
   claude: {
     source: CLAUDE_BACKDROP,
     alt: 'Claude-ojousama sunlit and candlelit library astrolabe backdrop',
@@ -252,4 +267,16 @@ export const BACKDROPS: Record<CharacterId, { source: string; alt: string }> = {
     source: GPT_BACKDROP,
     alt: 'White-Dragon GPT-chan celestial marble pavilion aurora lotus backdrop',
   },
+  deepseek: {
+    source: DEEPSEEK_BACKDROP,
+    alt: 'DeepSeek-chan marine observatory sonar and whale backdrop',
+  },
+}
+
+
+export function backdropFor(id: CharacterId, working: boolean) {
+  const scene = SCENES[id]
+  const icon = ICONS[id][working ? 'working' : 'idle']
+  const badge = '<g transform="translate(1260 620) scale(1.65)">' + icon + '</g>'
+  return { ...scene, source: scene.source.replace(/<\/svg>$/, badge + '</svg>') }
 }

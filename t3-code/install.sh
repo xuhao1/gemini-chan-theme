@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Install or uninstall the 3-character 27-scene animated native themes for T3 Code.
+# Install or uninstall the four-character animated native themes for T3 Code.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -12,10 +12,8 @@ usage() {
   cat <<'EOF'
 Usage: sh t3-code/install.sh [options]
 
-Install paired Dark (星夜) & Light (晴空) 3-character 27-scene high-FPS themes
-for T3 Code (Gemini-chan · Claude-ojousama · White-Dragon GPT-chan; static 8064x8064
-GPU-resident Retina atlas with 20-24 FPS action strips, 60 FPS Live2D breathing & VFX,
-Periodic Table model picker skin, zero text-blocking overlays, low CPU/GPU).
+Install the shared portrait atlas and both four-character themes for T3 Code.
+Only live work plays the typing animation. Idle portraits blink occasionally.
 
 Options:
   --dark          Install both themes and activate Dark mode (default)
@@ -74,8 +72,8 @@ if [ "$UNINSTALL" -eq 1 ]; then
   exit 0
 fi
 
-BG_DARK="$SCRIPT_DIR/assets/hajimi-gemini-dark-atlas.webp"
-BG_LIGHT="$SCRIPT_DIR/assets/hajimi-gemini-light-atlas.webp"
+BG_DARK="$SCRIPT_DIR/../assets/atlas/dark.webp"
+BG_LIGHT="$SCRIPT_DIR/../assets/atlas/light.webp"
 
 for req in \
   "$SCRIPT_DIR/hajimi-gemini-dark.json" \
@@ -94,7 +92,7 @@ cp "$SCRIPT_DIR/hajimi-gemini-light.json" "$THEMES_DIR/hajimi-gemini-light.json"
 cp "$BG_DARK" "$THEMES_DIR/hajimi-gemini-dark.webp"
 cp "$BG_LIGHT" "$THEMES_DIR/hajimi-gemini-light.webp"
 
-echo "Installed 3-character 27-scene Dark & Light themes into $THEMES_DIR"
+echo "Installed four-character Dark & Light themes into $THEMES_DIR"
 
 if [ "$ACTIVATE" -eq 1 ] && [ -n "$T3_CLI" ]; then
   if [ "$ACTIVE_MODE" = "light" ]; then

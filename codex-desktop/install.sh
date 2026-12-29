@@ -25,8 +25,8 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     -h|--help)
-      echo "Usage: $0 [--character gpt|gemini|claude] [--size 80..224] [--pets-only]"
-      echo "Installs all 3 animated floating pets into ~/.codex/pets/ and applies the matching"
+      echo "Usage: $0 [--character gpt|gemini|claude|deepseek] [--size 80..224] [--pets-only]"
+      echo "Installs all 4 animated floating pets into ~/.codex/pets/ and applies the matching"
       echo "Light & Dark Codex Desktop Chrome/Code themes in ~/.codex/config.toml."
       exit 0
       ;;
@@ -38,18 +38,21 @@ while [ $# -gt 0 ]; do
 done
 
 case "${CHARACTER}" in
-  gpt|gemini|claude) ;;
+  gpt|gemini|claude|deepseek) ;;
   *)
-    echo "Unsupported --character '${CHARACTER}'. Choose: gpt, gemini, or claude." >&2
+    echo "Unsupported --character '${CHARACTER}'. Choose: gpt, gemini, claude, or deepseek." >&2
     exit 1
     ;;
 esac
 
 mkdir -p "${PETS_DIR}"
 
-for slug in white-dragon-gpt gemini-chan claude-ojousama; do
-  rm -rf "${PETS_DIR:?}/${slug}"
-  cp -R "${SCRIPT_DIR}/pets/${slug}" "${PETS_DIR}/${slug}"
+for id in gpt gemini claude deepseek; do
+  slug=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["pet"]["slugs"][sys.argv[2]])' \
+    "$SCRIPT_DIR/../assets/atlas/layout.json" "$id")
+  mkdir -p "$PETS_DIR/$slug"
+  cp "$SCRIPT_DIR/pets/$slug/pet.json" "$PETS_DIR/$slug/pet.json"
+  cp "$SCRIPT_DIR/../assets/atlas/$id.webp" "$PETS_DIR/$slug/spritesheet.webp"
   echo "Installed Codex Desktop pet: ${PETS_DIR}/${slug}"
 done
 
@@ -156,4 +159,4 @@ print("  Light:", light_share)
 PY
 
 echo ""
-echo "Restart Codex Desktop (or switch character in Settings -> Pets) to enjoy all 3 companions!"
+echo "Restart Codex Desktop (or switch character in Settings -> Pets) to enjoy all 4 companions!"

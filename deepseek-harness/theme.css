@@ -1,0 +1,188 @@
+/* Hajimi theme for DeepSeek Harness: stage, portraits, bubbles.
+   Characters, scenes and keyframes come from cast.generated.css. */
+@property --k {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.5px;
+}
+
+/* === Stage behind the conversation === */
+.hajimi-frame {
+  display: contents;
+}
+/* The nearest real box around the conversation, marked by client.js. */
+[data-hajimi-host] {
+  isolation: isolate;
+}
+.hajimi-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.hajimi-portrait,
+.hajimi-arms,
+.hajimi-face {
+  /* 1/32px steps keep every frame of the atlas on whole pixels. */
+  --k: round(down, min(1px, 56cqw / 1024, 100cqh / 1536), 0.03125px);
+  position: absolute;
+  background: var(--hajimi-atlas) no-repeat;
+  background-size: calc(8192 * var(--k)) calc(7392 * var(--k));
+}
+.hajimi-portrait {
+  right: 0;
+  bottom: 0;
+  width: calc(1024 * var(--k));
+  height: calc(1536 * var(--k));
+  background-position: calc(var(--base-ax) * -1 * var(--k)) calc(var(--base-ay) * -1 * var(--k));
+  mask-image: linear-gradient(90deg, transparent, #000 6%), linear-gradient(180deg, transparent, #000 5%);
+  mask-composite: intersect;
+}
+.hajimi-arms {
+  display: var(--p-display, none);
+  right: calc((1024 - var(--p-x) - var(--p-w)) * var(--k));
+  bottom: calc((1536 - var(--p-y) - var(--p-h)) * var(--k));
+  width: calc(var(--p-w) * var(--k));
+  height: calc(var(--p-h) * var(--k));
+  clip-path: inset(calc(2 * var(--k)));
+  mask-image: linear-gradient(90deg, transparent, #000 calc(max(0, 62 - var(--p-x)) * var(--k)));
+  animation: var(--p-anim, none);
+}
+.hajimi-face {
+  visibility: var(--b-vis, hidden);
+  right: calc((1024 - var(--b-x, 0) - var(--b-w, 0)) * var(--k));
+  bottom: calc((1536 - var(--b-y, 0) - var(--b-h, 0)) * var(--k));
+  width: calc(var(--b-w, 0) * var(--k));
+  height: calc(var(--b-h, 0) * var(--k));
+  clip-path: inset(calc(2 * var(--k)));
+  background-position: calc(var(--b-ax, 0) * -1 * var(--k)) calc(var(--b-ay, 0) * -1 * var(--k));
+  opacity: var(--b-op, 0);
+  animation: var(--b-anim, none);
+}
+.hajimi-pill {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  padding: 5px 12px;
+  border: 1px solid var(--el-border);
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--bub-bg);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.hajimi-pill::before {
+  content: var(--el-prefix) var(--pill-msg);
+}
+@keyframes hajimi-blink {
+  0%, 96.6%, 99.7%, 100% { opacity: 0; }
+  96.7%, 99.6% { opacity: 1; }
+}
+@keyframes hajimi-wink {
+  0%, 91.5%, 99.3%, 100% { opacity: 0; }
+  91.6%, 99.2% { opacity: 1; }
+}
+@keyframes hajimi-pout {
+  0%, 89.2%, 99.3%, 100% { opacity: 0; }
+  89.3%, 99.2% { opacity: 1; }
+}
+/* The docked session panel already uses the corner. */
+@container (max-width: 1000px) {
+  .hajimi-pill { display: none; }
+}
+body[data-hajimi-hidden] .hajimi-stage {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hajimi-arms,
+  .hajimi-face { display: none; }
+}
+
+/* === Messages from the character on stage: portrait left, name above, bubble beside it === */
+[data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden]),
+[data-chat-running] {
+  position: relative;
+  padding: 24px 0 2px 64px;
+}
+[data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden])::before,
+[data-chat-running]::before {
+  content: var(--spk-note);
+  position: absolute;
+  top: 2px;
+  left: 65px;
+  color: var(--el-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+[data-chat-running]::before {
+  content: var(--spk-think);
+}
+[data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden])::after,
+[data-chat-running]::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--av-img) center / cover no-repeat;
+  box-shadow: 0 2px 8px rgb(4 6 18 / 0.3);
+}
+[data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden]) > [data-slot] > *,
+[data-chat-running] > :last-child {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 15px 10px;
+  border: 1px solid var(--el-border);
+  border-radius: 4px 16px 16px;
+  background: var(--bub-bg);
+}
+
+/* Tool and status rows stay open. A halo in the canvas colour separates them from the art. */
+[data-chat-flow-key]:not([data-chat-group-part='response'], [data-chat-flow-kind='user']) {
+  text-shadow: 0 0 2px var(--dsw-alias-bg-base), 0 0 5px var(--dsw-alias-bg-base), 0 0 9px var(--dsw-alias-bg-base);
+}
+
+/* The composer's own fade would cut a rectangle out of the portrait. The card already hides text that
+   scrolls behind it, so only the status line below it needs a base. */
+body:not([data-hajimi-hidden]) [data-composer-seat] {
+  background: none !important;
+}
+body:not([data-hajimi-hidden]) [data-composer-dock] {
+  padding: 0 10px;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--dsw-alias-bg-base);
+}
+
+.hajimi-settings {
+  display: grid;
+  gap: 16px;
+  max-width: 540px;
+  color: var(--dsw-alias-label-primary);
+}
+.hajimi-settings fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.hajimi-settings legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.hajimi-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

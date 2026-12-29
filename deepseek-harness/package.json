@@ -1,0 +1,30 @@
+{
+  "name": "dsh-hajimi-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hajimi AI-chan theme for DeepSeek Harness: four characters, chat portraits, speech bubbles and redrawn keyframe animation",
+  "keywords": ["dsh-plugin", "deepseek-harness", "theme"],
+  "license": "MIT",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "engines": { "node": ">=22" },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

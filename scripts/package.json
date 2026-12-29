@@ -1,0 +1,6 @@
+{
+  "name": "hajimi-atlas",
+  "private": true,
+  "scripts": { "build": "node export-atlas.mjs", "test": "node test-atlas.mjs" },
+  "dependencies": { "sharp": "0.34.5", "imagetracerjs": "1.2.6" }
+}

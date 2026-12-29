@@ -1,6 +1,6 @@
 {
-  "name": "Hajimi AI-Chan Trio · Codex Desktop Themes",
-  "description": "Official codex-theme-v1 Light & Dark Chrome + Code themes paired with animated floating desktop pets (White-Dragon GPT-chan, Gemini-chan, Claude-ojousama).",
+  "name": "Hajimi AI-Chan · Codex Desktop Themes",
+  "description": "Official codex-theme-v1 Light & Dark Chrome + Code themes paired with animated floating desktop pets (White-Dragon GPT-chan, Gemini-chan, Claude-ojousama, DeepSeek-chan).",
   "themes": {
     "gpt": {
       "displayName": "White-Dragon GPT-chan (白龙娘)",
@@ -119,6 +119,46 @@
             "skill": "#c9881d"
           },
           "surface": "#f8f3eb"
+        }
+      }
+    },
+    "deepseek": {
+      "displayName": "DeepSeek-chan (DeepSeek 娘)",
+      "petId": "custom:deepseek-whale",
+      "dark": {
+        "codeThemeId": "tokyo-night",
+        "variant": "dark",
+        "theme": {
+          "accent": "#5bb6ff",
+          "accentSource": "custom",
+          "contrast": 58,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#e8f1ff",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#4cd9c0",
+            "diffRemoved": "#ff7b9c",
+            "skill": "#9a8cff"
+          },
+          "surface": "#0c1428"
+        }
+      },
+      "light": {
+        "codeThemeId": "catppuccin",
+        "variant": "light",
+        "theme": {
+          "accent": "#1f78d8",
+          "accentSource": "custom",
+          "contrast": 46,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#16233d",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#1e7f68",
+            "diffRemoved": "#d9465f",
+            "skill": "#5a66e6"
+          },
+          "surface": "#f3f8ff"
         }
       }
     }

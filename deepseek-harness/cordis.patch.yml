@@ -1,0 +1,4 @@
+# Hajimi theme. Only adds one entry; providers, presets and other plugins stay untouched.
+- insert:
+    - id: hajimi-theme
+      name: "dsh-hajimi-theme"

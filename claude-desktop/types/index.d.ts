@@ -1,4 +1,4 @@
-export type CharacterId = 'claude' | 'gemini' | 'gpt'
+export type CharacterId = 'claude' | 'gemini' | 'gpt' | 'deepseek'
 
 export type CompanionMood = 'welcome' | 'idle' | 'listening' | 'working' | 'done' | 'error'
 

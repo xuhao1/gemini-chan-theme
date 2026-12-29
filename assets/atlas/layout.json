@@ -1,0 +1,37 @@
+{
+  "width": 8192,
+  "height": 7392,
+  "portrait": [1024, 1536],
+  "columns": 8,
+  "characters": ["gemini", "claude", "gpt", "deepseek"],
+  "typing": {
+    "frames": ["a", "b", "c"],
+    "beats": [["a", 320], ["b", 320], ["a", 300], ["c", 460]],
+    "gemini": {
+      "arms": {"strip": [0, 6848, 960, 544], "dark": [64, 864], "light": [64, 896]},
+      "face": {"strip": [5472, 6848, 320, 256], "dark": [416, 704], "light": [384, 704]}
+    },
+    "claude": {
+      "arms": {"strip": [2880, 6848, 864, 544], "dark": [160, 832], "light": [160, 832]},
+      "face": {"strip": [6432, 6848, 320, 256], "dark": [512, 448], "light": [512, 480]}
+    },
+    "gpt": {
+      "arms": {"strip": [0, 6144, 1024, 704], "dark": [0, 608], "light": [0, 736]},
+      "face": {"strip": [6432, 7104, 320, 256], "dark": [512, 512], "light": [480, 544]}
+    },
+    "deepseek": {
+      "arms": {"strip": [3072, 6144, 864, 640], "dark": [128, 768], "light": [128, 768]},
+      "face": {"strip": [5472, 7104, 320, 256], "dark": [416, 544], "light": [416, 544]}
+    }
+  },
+  "expressions": {
+    "strip": [6144, 6144, 448, 192],
+    "columns": 4,
+    "order": ["gemini.idle", "gemini.present", "claude.idle", "claude.wait", "claude.present", "gpt.idle", "deepseek.idle"]
+  },
+  "pet": {
+    "cell": [192, 208],
+    "rows": ["idle", "right", "left", "wave", "jump", "error", "wait", "typing", "review", "gazeTop", "gazeBottom"],
+    "slugs": {"gemini": "gemini-chan", "claude": "claude-ojousama", "gpt": "white-dragon-gpt", "deepseek": "deepseek-whale"}
+  }
+}

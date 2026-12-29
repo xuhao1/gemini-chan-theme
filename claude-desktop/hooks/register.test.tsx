@@ -1,19 +1,25 @@
 import { describe, expect, test } from 'claude-code/testing'
 import type { ThemeSetArgs } from 'claude-code'
 
-import { BACKDROPS } from './backdrops.js'
+import { backdropFor } from './backdrops.js'
 import { PALETTES } from './palettes.js'
 
 const PLUGIN = 'hajimi-ai-theme'
 
 describe('hajimi-ai-theme', () => {
-  test('all 3 character palettes pass Desktop contrast gate and pure-vector SVG rules', () => {
-    for (const id of ['claude', 'gemini', 'gpt'] as const) {
+  test('every character palette passes the Desktop contrast gate and pure-vector SVG rules', () => {
+    for (const id of ['claude', 'gemini', 'gpt', 'deepseek'] as const) {
       const fatal = PALETTES[id].problems.filter(line => line.startsWith("Desktop won't paint"))
       expect(fatal).toEqual([])
-      expect(BACKDROPS[id].source.length).toBeLessThan(55000)
-      expect(BACKDROPS[id].source).not.toContain('<image')
-      expect(BACKDROPS[id].source).not.toContain('href')
+      const idle = backdropFor(id, false).source
+      const working = backdropFor(id, true).source
+      expect(idle).not.toEqual(working)
+      for (const svg of [idle, working]) {
+        expect(svg.length).toBeLessThan(55000)
+        expect(svg).not.toContain('<image')
+        expect(svg).not.toContain('href')
+        expect(svg).not.toContain('@keyframes')
+      }
     }
   })
 
@@ -100,8 +106,9 @@ describe('hajimi-ai-theme', () => {
         view: {},
       },
     })
-    const paneTitle = await pane.find({ type: 'Text', text: /Hajimi AI-Chan Trio/ })
+    const paneTitle = await pane.find({ type: 'Text', text: /Hajimi AI-Chan · 白龙娘/ })
     expect(paneTitle).toBeDefined()
+    expect(await pane.find({ type: 'Button', text: /DeepSeek 娘/ })).toBeDefined()
     await pane.unmount()
   })
 })

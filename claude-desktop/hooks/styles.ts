@@ -92,4 +92,33 @@ export const STYLES: Record<CharacterId, ThemeStyle> = {
       paddingY: 6,
     },
   },
+  deepseek: {
+    UserMessage: {
+      backgroundColor: 'bg-user-message',
+      color: 'text-user-message',
+      borderColor: 'border-accent',
+      borderWidth: 1,
+      radius: [16, 16, 6, 16],
+      paddingX: 16,
+      paddingY: 12,
+      shadow: { x: 0, y: 2, blur: 12, color: '#0000001e' },
+    },
+    AssistantMessage: {
+      backgroundColor: 'bg-assistant-message',
+      color: 'text-assistant-message',
+      borderColor: 'border',
+      borderWidth: 1,
+      radius: [16, 16, 16, 6],
+      paddingX: 16,
+      paddingY: 12,
+    },
+    ToolUse: {
+      backgroundColor: 'surface-1',
+      borderColor: 'border',
+      borderWidth: 1,
+      radius: 10,
+      paddingX: 10,
+      paddingY: 6,
+    },
+  },
 }

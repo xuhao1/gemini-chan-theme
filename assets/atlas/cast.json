@@ -1,0 +1,74 @@
+{
+  "gemini": {
+    "name": "哈基米猫娘",
+    "mark": "✦",
+    "badge": "✦",
+    "note": "思考随笔",
+    "think": "思考中...",
+    "models": ["Gemini"],
+    "scenes": ["idle", "typing", "tools", "present", "notes", "wait", "plan", "error", "welcome"],
+    "lines": {"idle": "随时待命，喝口茶等你~", "welcome": "新对话开启！今天一起写点什么？", "terminal": "终端已展开，随时帮你排查~", "notes": "认真记笔记中，请继续说~", "wait": "想好下一步要做什么了吗喵？", "queue": "收到啦，马上接上帮你看~", "typing": "正在帮你敲代码...", "running": "正在跑终端和工具排查...", "present": "写好啦，正在为你输出✨", "plan": "方案已就绪，等你拍板确认~", "error": "呜哇遇到报错了，马上排查！"},
+    "look": {
+      "dark": {"accent": "#A592FF", "border": "rgba(165,146,255,0.46)", "glow": "rgba(140,165,255,0.36)", "tint": "rgba(165,146,255,0.12)", "tile": "rgba(165,146,255,0.22)", "bubble": "rgba(23, 27, 56, 0.90)"},
+      "light": {"accent": "#5A66E6", "border": "rgba(90,102,230,0.42)", "glow": "rgba(90,102,230,0.24)", "tint": "rgba(90,102,230,0.08)", "tile": "rgba(90,102,230,0.14)", "bubble": "rgba(250, 251, 255, 0.94)"}
+    },
+    "expressions": {
+      "idle": {"motion": "blink", "every": "4.10s", "dark": [352, 656], "light": [352, 672]},
+      "present": {"motion": "wink", "every": "4.65s", "dark": [384, 640], "light": [496, 688]}
+    }
+  },
+  "claude": {
+    "name": "克劳德大小姐",
+    "mark": "☀",
+    "badge": "☀ Claude",
+    "note": "札记",
+    "think": "思忖中...",
+    "models": ["Claude", "Opus", "Sonnet", "Haiku", "Fable"],
+    "scenes": ["idle", "typing", "tools", "present", "notes", "wait", "plan", "error", "welcome"],
+    "lines": {"idle": "红茶正好温热，请自便~", "welcome": "新的篇章开启了，今日研究什么？", "terminal": "终端已就绪，请吩咐。", "notes": "正在细心记录要点，请继续。", "wait": "有何高见，不妨慢慢道来~", "queue": "已记下后续指示，稍后接续~", "typing": "本小姐正在为你撰写代码...", "running": "正在审阅终端与工具日志...", "present": "已整理妥当，请过目✨", "plan": "方案已拟定，恭候阁下裁决。", "error": "此处有误，容我仔细核查！"},
+    "look": {
+      "dark": {"accent": "#FFAA64", "border": "rgba(255,170,100,0.58)", "glow": "rgba(255,152,86,0.40)", "tint": "rgba(255,170,100,0.13)", "tile": "rgba(255,170,100,0.23)", "bubble": "rgba(34, 24, 22, 0.90)"},
+      "light": {"accent": "#C96324", "border": "rgba(201,99,36,0.46)", "glow": "rgba(228,128,58,0.26)", "tint": "rgba(201,99,36,0.09)", "tile": "rgba(201,99,36,0.16)", "bubble": "rgba(255, 251, 245, 0.94)"}
+    },
+    "expressions": {
+      "idle": {"motion": "blink", "every": "4.15s", "dark": [416, 448], "light": [464, 496]},
+      "wait": {"motion": "pout", "every": "4.85s", "dark": [544, 480], "light": [544, 480]},
+      "present": {"motion": "wink", "every": "4.70s", "dark": [480, 432], "light": [400, 448]}
+    }
+  },
+  "gpt": {
+    "name": "白龙娘",
+    "mark": "✦",
+    "badge": "✦ GPT",
+    "note": "推演",
+    "think": "推演中...",
+    "models": ["GPT", "Codex", "Astra", " Sol", "Terra", "Luna"],
+    "scenes": ["idle", "typing", "tools", "present", "notes", "wait", "plan", "error", "welcome"],
+    "lines": {"idle": "泡好清茶了，随时可以开始~", "welcome": "新对话开始！今天一起攻克什么？", "terminal": "终端已打开，随时帮你检查~", "notes": "记下来了，继续说就好~", "wait": "慢慢想，前辈在这儿等你~", "queue": "排队指令收到，马上衔接~", "typing": "交给我吧，正在编写代码...", "running": "正在终端里为你定位与验证...", "present": "写好了，正在为你输出✨", "plan": "方案已经备好，确认一下吧~", "error": "遇到报错了？别慌，前辈来查！"},
+    "look": {
+      "dark": {"accent": "#5AE8BE", "border": "rgba(90,232,190,0.54)", "glow": "rgba(72,220,182,0.38)", "tint": "rgba(90,232,190,0.11)", "tile": "rgba(90,232,190,0.21)", "bubble": "rgba(16, 30, 38, 0.90)"},
+      "light": {"accent": "#0F9A76", "border": "rgba(15,154,118,0.46)", "glow": "rgba(20,176,136,0.24)", "tint": "rgba(15,154,118,0.08)", "tile": "rgba(15,154,118,0.15)", "bubble": "rgba(245, 253, 251, 0.94)"}
+    },
+    "expressions": {
+      "idle": {"motion": "blink", "every": "4.25s", "dark": [400, 608], "light": [400, 528]}
+    }
+  },
+  "deepseek": {
+    "name": "DeepSeek 娘",
+    "mark": "✦",
+    "badge": "✦ DS",
+    "note": "深潜札记",
+    "think": "深潜推演中...",
+    "models": ["DeepSeek"],
+    "scenes": ["idle", "typing", "present", "notes", "error"],
+    "reuse": {"tools": "typing", "wait": "idle", "plan": "notes", "welcome": "present"},
+    "lines": {"idle": "海面很静，随时可以出发~", "welcome": "新航线开启！今天去探索什么？", "terminal": "终端就位，声呐待命~", "notes": "正在记航海日志，请继续说~", "wait": "不急不急，想好了再出发~", "queue": "收到！排进下一段航程~", "typing": "咕噜咕噜，正在深潜写代码...", "running": "正在终端里放声呐探路...", "present": "打捞上来啦，请过目✨", "plan": "航线图画好了，等你点头~", "error": "咦，撞到暗礁了，我来看看！"},
+    "look": {
+      "dark": {"accent": "#5BB6FF", "border": "rgba(91,182,255,0.54)", "glow": "rgba(76,165,255,0.38)", "tint": "rgba(91,182,255,0.12)", "tile": "rgba(91,182,255,0.22)", "bubble": "rgba(15, 27, 50, 0.90)"},
+      "light": {"accent": "#1F78D8", "border": "rgba(31,120,216,0.44)", "glow": "rgba(42,140,236,0.24)", "tint": "rgba(31,120,216,0.08)", "tile": "rgba(31,120,216,0.15)", "bubble": "rgba(244, 249, 255, 0.94)"}
+    },
+    "expressions": {
+      "idle": {"motion": "blink", "every": "4.20s", "dark": [352, 544], "light": [352, 544]}
+    }
+  }
+}

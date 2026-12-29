@@ -182,6 +182,57 @@ const gptBuilt = makeColors({
   },
 })
 
+// 4. DeepSeek-chan: Moonlit Marine Observatory (Dark) & Sunlit Ocean Window (Light)
+const deepseekBuilt = makeColors({
+  label: 'Hajimi · DeepSeek-chan',
+  roles: {
+    accent: '#1f78d8',
+    danger: '#cc485f',
+    success: '#1f8f78',
+    warning: '#bf881f',
+    pro: '#5a66e6',
+  },
+  codeTheme: {
+    light: 'catppuccin-latte',
+    dark: 'tokyo-night',
+  },
+  light: {
+    gray: {
+      anchors: {
+        'surface-0': '#edf4fd',
+        'surface-1': '#f5f9ff',
+        'surface-2': '#fcfdff',
+        'text-primary': '#16233d',
+        'text-secondary': '#3f5273',
+        'text-muted': '#54688c',
+      },
+    },
+    git: {
+      added: '#1e7f68',
+      removed: '#c24056',
+      modified: '#ad7a18',
+    },
+  },
+  dark: {
+    gray: {
+      anchors: {
+        'surface-0': '#0c1428',
+        'surface-1': '#121c35',
+        'surface-2': '#1a2745',
+        'surface-3': '#223256',
+        'text-primary': '#e8f1ff',
+        'text-secondary': '#c0d3f0',
+        'text-muted': '#95aed4',
+      },
+    },
+    git: {
+      added: '#4cd9c0',
+      removed: '#ff758f',
+      modified: '#f2ca68',
+    },
+  },
+})
+
 export const PALETTES: Record<CharacterId, CharacterPaletteBundle> = {
   claude: {
     id: 'claude',
@@ -251,5 +302,28 @@ export const PALETTES: Record<CharacterId, CharacterPaletteBundle> = {
       },
     ),
     problems: gptBuilt.problems,
+  },
+  deepseek: {
+    id: 'deepseek',
+    name: 'DeepSeek-chan',
+    cnName: 'DeepSeek 娘',
+    badge: '✦ DS',
+    tagline: 'Moonlit Marine Observatory · Sunlit Ocean Window',
+    colors: attachMessageColors(
+      deepseekBuilt.theme,
+      {
+        'bg-user-message': '#dde9fa',
+        'text-user-message': '#16233d',
+        'bg-assistant-message': '#f9fbff',
+        'text-assistant-message': '#16233d',
+      },
+      {
+        'bg-user-message': '#182645',
+        'text-user-message': '#eaf2ff',
+        'bg-assistant-message': '#101a31',
+        'text-assistant-message': '#e8f1ff',
+      },
+    ),
+    problems: deepseekBuilt.problems,
   },
 }
