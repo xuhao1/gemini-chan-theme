@@ -10,7 +10,7 @@ mkdir -p "${HOME}/.claude/skills"
 rm -rf "${HOME}/.claude/skills/hajimi-claude-theme" "${TARGET_DIR}"
 ln -s "${SCRIPT_DIR}" "${TARGET_DIR}"
 
-echo "Installed Hajimi AI-Chan Trio Theme Mod for Claude Desktop & Claude Code:"
+echo "Installed Hajimi AI-Chan Theme Mod for Claude Desktop & Claude Code:"
 echo "  ${TARGET_DIR} -> ${SCRIPT_DIR}"
 echo ""
 echo "Restart or open a new session in Claude Desktop / Claude Code to auto-load."

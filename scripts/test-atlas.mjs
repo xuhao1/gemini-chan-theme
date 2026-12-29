@@ -177,6 +177,15 @@ try {
       ),
     )
   }
+  // Antigravity hooks rewrite these files while they run and may leave a path that git ignores.
+  // What gets committed has to work in a fresh clone.
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' })
+  const tracked = new Set(git('ls-files', '-z').split('\0'))
+  for (const mode of ['dark', 'light']) {
+    const { wallpapers } = JSON.parse(git('show', `:themes/hajimi-gemini-${mode}.json`))
+    for (const { src } of Object.values(wallpapers))
+      assert(tracked.has(src), `${src} is not in the repository`)
+  }
   // DeepSeek Harness: the host half serves the theme's own files and nothing else.
   let route
   const scope = { effect: (run) => run(), webServer: { register: (entry) => (route = entry) } }

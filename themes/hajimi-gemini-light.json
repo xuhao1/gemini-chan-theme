@@ -54,7 +54,7 @@
       "opacity": 1
     },
     "chatColumn": {
-      "src": "assets/cols/live-b-light.svg",
+      "src": "assets/cols/col-idle-light.svg",
       "rendering": "auto",
       "opacity": 1
     }

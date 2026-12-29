@@ -49,12 +49,12 @@
       "opacity": 1
     },
     "chat": {
-      "src": "assets/states/chat-idle-latenight-dark.webp",
+      "src": "assets/states/chat-idle-dark.webp",
       "rendering": "auto",
       "opacity": 1
     },
     "chatColumn": {
-      "src": "assets/cols/live-b-dark.svg",
+      "src": "assets/cols/col-idle-dark.svg",
       "rendering": "auto",
       "opacity": 1
     }
