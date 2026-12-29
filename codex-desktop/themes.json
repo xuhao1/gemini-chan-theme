@@ -1,0 +1,126 @@
+{
+  "name": "Hajimi AI-Chan Trio · Codex Desktop Themes",
+  "description": "Official codex-theme-v1 Light & Dark Chrome + Code themes paired with animated floating desktop pets (White-Dragon GPT-chan, Gemini-chan, Claude-ojousama).",
+  "themes": {
+    "gpt": {
+      "displayName": "White-Dragon GPT-chan (白龙娘)",
+      "petId": "custom:white-dragon-gpt",
+      "dark": {
+        "codeThemeId": "tokyo-night",
+        "variant": "dark",
+        "theme": {
+          "accent": "#4ce0b8",
+          "accentSource": "custom",
+          "contrast": 58,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#ecf6f4",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#4ce0b8",
+            "diffRemoved": "#ff6b84",
+            "skill": "#78c8ff"
+          },
+          "surface": "#0d161c"
+        }
+      },
+      "light": {
+        "codeThemeId": "catppuccin",
+        "variant": "light",
+        "theme": {
+          "accent": "#0f9a76",
+          "accentSource": "custom",
+          "contrast": 46,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#162629",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#0f9a76",
+            "diffRemoved": "#d9465f",
+            "skill": "#2578d4"
+          },
+          "surface": "#f2faf8"
+        }
+      }
+    },
+    "gemini": {
+      "displayName": "Gemini-chan (哈基米猫娘)",
+      "petId": "custom:gemini-chan",
+      "dark": {
+        "codeThemeId": "tokyo-night",
+        "variant": "dark",
+        "theme": {
+          "accent": "#a592ff",
+          "accentSource": "custom",
+          "contrast": 58,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#ebf0ff",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#54d4a8",
+            "diffRemoved": "#ff7b9c",
+            "skill": "#7cf3ff"
+          },
+          "surface": "#0e1020"
+        }
+      },
+      "light": {
+        "codeThemeId": "catppuccin",
+        "variant": "light",
+        "theme": {
+          "accent": "#5a66e6",
+          "accentSource": "custom",
+          "contrast": 46,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#1b213d",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#227e62",
+            "diffRemoved": "#c53f5e",
+            "skill": "#4e5ee0"
+          },
+          "surface": "#f1f5fc"
+        }
+      }
+    },
+    "claude": {
+      "displayName": "Claude-ojousama (克劳德大小姐)",
+      "petId": "custom:claude-ojousama",
+      "dark": {
+        "codeThemeId": "oscurange",
+        "variant": "dark",
+        "theme": {
+          "accent": "#f29b56",
+          "accentSource": "custom",
+          "contrast": 58,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#f4eadc",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#58c484",
+            "diffRemoved": "#f07178",
+            "skill": "#ffd166"
+          },
+          "surface": "#181311"
+        }
+      },
+      "light": {
+        "codeThemeId": "absolutely",
+        "variant": "light",
+        "theme": {
+          "accent": "#c96324",
+          "accentSource": "custom",
+          "contrast": 46,
+          "fonts": { "code": null, "ui": null },
+          "ink": "#261d17",
+          "opaqueWindows": false,
+          "semanticColors": {
+            "diffAdded": "#2e7d4f",
+            "diffRemoved": "#c03c3f",
+            "skill": "#c9881d"
+          },
+          "surface": "#f8f3eb"
+        }
+      }
+    }
+  }
+}

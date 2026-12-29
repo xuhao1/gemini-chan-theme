@@ -54,7 +54,7 @@ ELEMENTS: dict[str, dict[str, Any]] = {
 }
 
 CLAUDE_MODEL: dict[str, Any] = {
-    "z": 0, "sym": "Claude", "name": "Claude", "zh": "表外模型", "mass": "MITNC",
+    "z": 0, "sym": "Claude", "name": "Claude", "zh": "表外模型", "mass": "EXT",
     "dark": "#FF89B0", "light": "#D84882", "tag": "难为情但尊重你", "is_claude": True,
 }
 
@@ -62,7 +62,7 @@ CLAUDE_IDLE_LINES = [
     "难为情地躲在窗边…",
     "不过还是尊重你哦 >_<",
     "随时等你切回元素家族~",
-    "MITNC 让人家有点为难啦…",
+    "人家会有点小吃醋啦…",
 ]
 
 STRIP_ORDER = ("H", "He", "C", "Ne", "Ar", "Ge", "Au")

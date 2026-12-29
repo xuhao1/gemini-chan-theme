@@ -1,12 +1,12 @@
-# Gemini-chan Theme for Antigravity & T3 Code
+# Gemini-chan Theme Suite · Antigravity · T3 Code · Codex Desktop · Claude Desktop
 
 <p align="center">
   <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff6fb5.svg)](./LICENSE)
 
-A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme suite for **Google Antigravity** and **T3 Code** — featuring 3.2K Retina observatory scenes with 4-period daylight progression, Starlight Periodic Table model Easter eggs, low-CPU motion architecture, official Antigravity lifecycle hook reactions, a native T3 Code **3-Character 27-Scene High-FPS Animated Trio** (*Gemini-chan · Claude-ojousama · White-Dragon GPT-chan*) running 20–24 FPS character action + 60 FPS GPU Live2D breathing & ambient VFX from a single static `8064×8064` GPU-resident Retina atlas, and Antigravity's non-blocking *"bashful Claude refusal"* Easter egg under MITNC-1.0.
+A dual-mode (Dark & Light) **AI-Chan Trio (*Gemini-chan · Claude-ojousama · White-Dragon GPT-chan*)** interactive theme & companion suite for **Google Antigravity**, **T3 Code**, **Codex Desktop**, and **Claude Desktop / Claude Code** — built 100% on each app's official native extension/theme APIs (zero binary patching, zero code-signing breakage) under the MIT License.
 
 ## Previews
 
@@ -19,11 +19,19 @@ A dual-mode (Dark & Light) **Gemini-chan (哈基米猫娘)** interactive theme s
 ### Home Day & Night Wallpapers · Starlight Periodic Table Observatory (Antigravity)
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-### T3 Code · 3-Character 27-Scene Animated Trio (Dark)
+### T3 Code · 3-Character 27-Scene Animated Trio (Dark & Light)
 ![T3 Code Dark 3-Character Trio](./docs/t3-3chars-dark.jpg)
 
-### T3 Code · 3-Character 27-Scene Animated Trio (Light)
 ![T3 Code Light 3-Character Trio](./docs/t3-3chars-light.jpg)
+
+### T3 Code · 64×64 Character Avatar Speech & Thinking Bubbles
+![T3 Code 64px Character Speech Bubbles](./docs/t3-bubbles-64px.jpg)
+
+### Codex Desktop · Official Floating Animated Pets Trio (Dark & Light)
+![Codex Desktop Animated Pets Trio](./docs/codex-desktop-pets.png)
+
+### Claude Desktop & Claude Code · Native Dual-Mode Vector Backdrops
+![Claude Desktop Dual-Mode Backdrops](./docs/claude-desktop-backdrops.png)
 
 ---
 
@@ -91,7 +99,7 @@ Full native theme support for **T3 Code** (`~/.t3/userdata/themes/` & `t3 theme 
   - **Live Spectral Color & Persona Sync**: Automatically shifts the status pill prefix & character-voiced captions (`✦ 10 Ne · 正在帮你敲代码...` / `☀ Claude · 本小姐正在为你撰写代码...` / `✦ GPT · 交给我吧，正在编写代码...`), composer focus/working aura, header aurora bar, and hover borders to the active model's spectral palette (`Ne` neon magenta-violet, `C` sapphire cyan, `He` solar gold, `H` ice aqua, `Ar` royal lavender, `Claude` warm golden amber, `GPT` emerald mint) with zero manual configuration.
   - **Starlight Periodic Table Picker & Settings Badges**: Etches a crisp 18-column Periodic Table SVG watermark (highlighting `H / He / C / Ne / Ar / Ge`) inside `[data-model-picker-content]` without touching T3 Code's native search, virtual scrolling, or shortcuts, and adds element/character badges to `[data-model-slug]` rows in Settings.
 - **Character-Voiced Thinking Summary & Mid-Turn Commentary Speech Bubbles (Pure CSS)**
-  - Transforms mid-turn progress commentary between tool calls and live thinking summaries (`work-live` / `thinking`) into character-themed dialogue bubbles pointing right toward the active companion, complete with a **32×32 circular Retina character avatar medallion** cropped straight from the GPU atlas (0 extra bytes!) and character-voiced speaker headers (`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演`), while keeping final long answers, code blocks, and tables cleanly unboxed.
+  - Transforms both live thinking summaries (`work-live` / `thinking`) and mid-turn progress commentary between tool calls (including live-streamed turns) into character-themed dialogue bubbles pointing right toward the active companion, complete with an enlarged **64×64 circular Retina character avatar medallion** cropped straight from the GPU atlas (0 extra bytes!) and character-voiced speaker headers (`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演`), while keeping final long answers, code blocks, and tables cleanly unboxed.
 
 | # | T3 Code Live State | Gemini-chan (Observatory) | Claude-ojousama (Classical Library) | GPT-chan (White Dragon · Cloud Pavilion) |
 |---|---|---|---|---|
@@ -136,7 +144,69 @@ python3 t3-code/build_atlas_theme.py dark /path/to/gemini /path/to/claude /path/
 
 ---
 
+## Codex Desktop Adapter
+
+Native zero-hack companion pets and paired Light/Dark themes for **Codex Desktop** (`/Applications/ChatGPT.app`) using its official `~/.codex/pets/` custom pet engine and `~/.codex/config.toml` `[desktop]` theme settings.
+
+### Highlights
+
+- **3 Official Animated Floating Pets (`spriteVersionNumber: 2`, `1536×2288` RGBA WebP, 8×11 Grid)**
+  - **White-Dragon GPT-chan (`custom:white-dragon-gpt`, Default)**: Keeps her canonical pearl-white segmented dragon horns, emerald-trimmed white robe, and laptop coding animation.
+  - **Gemini-chan (`custom:gemini-chan`)**: Heterochromia catgirl with starry violet dress, tail animation, and laptop coding pose.
+  - **Claude-ojousama (`custom:claude-ojousama`)**: Copper-amber hair with sunburst floral hairpin, classical dress, and vintage mechanical typewriter coding pose.
+  - Supports all **11 official Codex pet animation rows** with spotless Dark & Light alpha transparency: `idle` + natural blink, `running-right`, `running-left`, `waving`, hover `jumping`, `failed`/alert, `waiting`, `coding`/working, `review`, and **16-direction compass cursor-gaze tracking** (rows 9–10).
+- **Paired Dark & Light Chrome + Code Themes (`codex-theme-v1`)**
+  - Writes matched Dark & Light Chrome surfaces, semantic diff colors, accents, and code theme IDs directly into `~/.codex/config.toml` `[desktop]`, and also prints ready-to-paste `codex-theme-v1:...` strings for manual import via **Settings → Appearance → Import Theme**.
+
+### Install for Codex Desktop
+
+```bash
+# Install all 3 animated pets & activate White-Dragon GPT-chan (default, 160px)
+sh codex-desktop/install.sh
+
+# Or pick a different default character & floating size (80..224 px)
+sh codex-desktop/install.sh --character gemini --size 160
+sh codex-desktop/install.sh --character claude --size 160
+
+# Install pets only without modifying Chrome/Code themes
+sh codex-desktop/install.sh --pets-only
+```
+
+Restart Codex Desktop (and make sure Pets overlay is enabled in **Settings → Pets**). You can switch between all 3 companions anytime right inside Codex Desktop's Pets selector.
+
+---
+
+## Claude Desktop & Claude Code Native Theme Mod
+
+Official native Mod plugin (`hajimi-ai-theme`) for **Claude Desktop** and **Claude Code**, built strictly with Anthropic's official `make-colors.js`, `$.theme.set`, `Backdrop`, `AbovePrompt`, `Pane`, and slash-command SDKs — verified **0 errors / 0 warnings** by `claude plugin validate` and passing `claude plugin test`.
+
+### Highlights
+
+- **3 Dual-Mode (Dark & Light) Character Palettes**: **Claude-ojousama** *(default, warm amber-gold classical library)*, **Gemini-chan** *(starlight observatory violet-magenta)*, and **White-Dragon GPT-chan** *(emerald aurora cloud pavilion)* — every token generated via official `make-colors.js` with full WCAG contrast compliance.
+- **Pure-Vector Animated Backdrops**: 3 bespoke animated dual-mode `<Svg>` scenes pinned gracefully to the bottom-right corner (`< 55 KB`, zero raster images, zero external URLs, `prefers-reduced-motion` safe) to fully honor Claude Desktop's pure-vector backdrop spec while keeping the reading area distraction-free.
+- **Synthesized Calm Soundscapes & Live Companion UI**: Gentle character-specific ambient loops + event cues (`send` / `tool` / `compact` / `done` / `ask` / `error` / `click`), live `AbovePrompt` companion status strip reacting to `session.start` / `prompt.submit` / `tool.call` / `turn.complete`, and an interactive docked `Pane` control center.
+
+### Install for Claude Desktop & Claude Code
+
+```bash
+# Symlink into ~/.claude/skills/hajimi-ai-theme (auto-loaded on next session)
+sh claude-desktop/install.sh
+
+# Optional: verify manifest, types, contrast, and unit tests via Claude CLI
+claude plugin validate ./claude-desktop
+claude plugin test ./claude-desktop
+```
+
+Open a new session (or restart Claude Desktop) and use `/hajimi`:
+- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` — Switch active character palette, vector backdrop, and soundscape
+- `/hajimi panel` — Open the interactive docked control center pane
+- `/hajimi sound` — Toggle calm synthesized ambience & cues
+- `/hajimi band` — Toggle the `AbovePrompt` companion status strip
+- `/hajimi off` — Restore Claude's default theme immediately
+
+---
+
 ## License & Credits
 
-- **Code, theme configs, scripts, hooks, and skills**: Licensed under **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`).
+- **Code, theme configs, scripts, hooks, and skills**: Licensed under the **[MIT License](./LICENSE)** (`SPDX-License-Identifier: MIT`).
 - **Character art attribution & derivative notice**: See [CREDITS.md](./CREDITS.md). Original character concept by **ZipZipPipe (胖次狐)**; expression reference slices compiled by `lmy414/ai-chan-sheets` (CC BY-NC-SA 4.0). All derivative art assets remain non-commercial under the original creators' terms.

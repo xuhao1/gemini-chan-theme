@@ -175,7 +175,7 @@ def main() -> None:
                     if prev_sym != "Claude":
                         core.play_sound("alert", cfg, st=st)
                         cards.append(
-                            "🥺 **Gemini 娘（难为情地绞着手指）**：唔…要切去 **Claude** 了吗？按 MITNC 协议人家其实有点不好意思的啦 >_< ……"
+                            "🥺 **Gemini 娘（难为情地绞着手指）**：唔…要切去 **Claude** 了吗？人家其实有点小吃醋啦 >_< ……"
                             "不过既然是你选的，我还是尊重你的决定，先乖乖在窗边等你随时切回元素家族哦~"
                         )
                     core.apply_visual_state("claude-refuse", "难为情但尊重你 >_<", "#FF89B0", el, st, cfg)

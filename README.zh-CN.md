@@ -1,12 +1,12 @@
-# Gemini 娘主题 · Antigravity & T3 Code
+# Gemini 娘主题套件 · Antigravity · T3 Code · Codex Desktop · Claude Desktop
 
 <p align="center">
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-ff6fb5.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff6fb5.svg)](./LICENSE)
 
-一套为 **Google Antigravity** 与 **T3 Code** 打造的 **Gemini 娘（哈基米猫娘）** 深浅双色动态交互主题套件：3.2K Retina 观星台昼夜 / 四时段场景、星光元素周期表模型彩蛋、零卡顿低占用动效架构、Antigravity 官方生命周期钩子情绪联动，以及为 T3 Code 深度打造的 **三角色 27 场景高帧率动态套件（Gemini 娘 · 克劳德大小姐 · 白龙娘 GPT）**——基于单张静态 `8064×8064` GPU 常驻原画图集实现 **20–24 FPS 角色差分动作 + 自然零重影手绘眨眼 + 60 FPS Live2D 呼吸与环境粒子特效**，切换模型时自动无缝切换角色、专属世界观、动画、台词与全界面光谱。
+一套为 **Google Antigravity**、**T3 Code**、**Codex Desktop** 与 **Claude Desktop / Claude Code** 打造的 **AI 娘三角色（Gemini 娘 · 克劳德大小姐 · 白龙娘 GPT）** 深浅双色动态交互主题与桌面陪伴套件——全部基于各客户端官方原生主题 / 插件 / 宠物接口实现，**零二进制魔改、不破坏应用签名**，遵循 MIT 许可。
 
 ## 效果预览
 
@@ -19,11 +19,19 @@
 ### 首页昼夜联动壁纸 · 星光元素周期表观星台（Antigravity · Home）
 ![Home Day and Night Preview](./docs/home-day-night.png)
 
-### T3 Code · 三角色 27 场景专属动态套件（深色 Dark）
+### T3 Code · 三角色 27 场景专属动态套件（深色 Dark / 浅色 Light）
 ![T3 Code Dark 3-Character Trio](./docs/t3-3chars-dark.jpg)
 
-### T3 Code · 三角色 27 场景专属动态套件（浅色 Light）
 ![T3 Code Light 3-Character Trio](./docs/t3-3chars-light.jpg)
+
+### T3 Code · 64×64 清晰角色头像思维链与旁白气泡
+![T3 Code 64px Character Speech Bubbles](./docs/t3-bubbles-64px.jpg)
+
+### Codex Desktop · 官方悬浮动态桌宠三角色（深浅双色背景无绿边/紫边）
+![Codex Desktop Animated Pets Trio](./docs/codex-desktop-pets.png)
+
+### Claude Desktop & Claude Code · 原生深浅双色矢量动态背景
+![Claude Desktop Dual-Mode Backdrops](./docs/claude-desktop-backdrops.png)
 
 ---
 
@@ -90,8 +98,8 @@ git clone git@github.com:xuhao1/gemini-chan-theme.git ~/.gemini/config/plugins/g
   - **模型按钮变身元素/角色徽章**：通过 `[data-chat-provider-model-picker="true"][aria-label]` 自动识别当前模型，在输入框底部模型选择器前实时亮起对应原子序数或角色纹章（`1 H`、`2 He`、`6 C`、`10 Ne`、`18 Ar`、`32 Ge`、`☀ Claude`、`✦ GPT`、`✦ DS`）。
   - **全界面光谱 & 角色台词自动跟随**：右上角状态胶囊前缀与专属口癖（`✦ 10 Ne · 正在帮你敲代码...` / `☀ Claude · 本小姐正在为你撰写代码...` / `✦ GPT · 交给我吧，正在编写代码...`）、输入框聚焦/工作光晕、顶栏 2px 极光条与悬浮边框均自动随模型光谱变色（`Ne` 霓虹紫粉、`C` 宝石青蓝、`He` 暖金、`H` 冰青、`Ar` 星紫、`Claude` 鎏金暖琥珀、`GPT` 翠青极光），零手动配置。
   - **星光元素周期表弹窗重绘**：完整保留 T3 原生搜索、虚拟滚动和快捷键，在 `[data-model-picker-content]` 右下角蚀刻 18 列星光元素周期表矢量底纹（点亮 `H / He / C / Ne / Ar / Ge`），并为设置页 `[data-model-slug]` 模型行挂上元素与角色徽章。
-- **思维链摘要 & 中间进度旁白 · 角色专属对话气泡（纯 CSS）**
-  - 将工具调用之间的模型中间旁白与实时思考摘要（`work-live` / `thinking`）自动渲染为指向右侧立绘的角色专属对话框气泡，并从已常驻显存的图集中零额外体积裁切出 **32×32 圆形 Retina 角色小头像**与角色署名头衔（`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演`）；最终完整答复、代码块与表格继续保持清爽无气泡排版。
+- **思维链摘要 & 中间进度旁白 · 64×64 清晰头像角色对话气泡（纯 CSS）**
+  - 将实时思考摘要（`work-live` / `thinking`）以及工具调用之间的每一段中间进度旁白（含实时流式输出阶段）自动渲染为指向右侧立绘的角色专属对话框气泡，并从已常驻显存的图集中零额外体积裁切出 **64×64 清晰圆形 Retina 角色头像**（面积较初版放大 4 倍，面部与头饰清晰可辨）与角色署名头衔（`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演`）；最终完整答复、代码块与表格继续保持清爽无气泡排版。
 
 | 序号 | T3 Code 实时状态 | Gemini 娘（观星台） | 克劳德大小姐（古典书房） | GPT 白龙娘（云巅白玉亭） |
 |---|---|---|---|---|
@@ -136,7 +144,69 @@ python3 t3-code/build_atlas_theme.py dark /path/to/gemini /path/to/claude /path/
 
 ---
 
+## Codex Desktop 原生适配
+
+基于 **Codex Desktop**（`/Applications/ChatGPT.app`）官方原生自定义宠物引擎（`~/.codex/pets/`）与官方深浅双色主题配置（`~/.codex/config.toml` `[desktop]` & `codex-theme-v1`）打造，零修改客户端文件。
+
+### 特性一览
+
+- **三角色官方悬浮动态桌宠（`spriteVersionNumber: 2`，`1536×2288` RGBA WebP，8×11 精灵图）**
+  - **白龙娘 GPT（`custom:white-dragon-gpt`，默认启用）**：完整保留原版珍珠白分段龙角、翡翠滚边白袍与笔记本写代码动作。
+  - **Gemini 娘（`custom:gemini-chan`）**：异色瞳猫耳少女、星夜紫裙、灵动猫尾与笔记本敲代码动作。
+  - **克劳德大小姐（`custom:claude-ojousama`）**：暖橘长发与太阳花发饰、古典裙装与复古机械打字机写稿动作。
+  - 完整适配 Codex Desktop 官方全部 **11 行状态动画**，深浅背景零杂边抠图：`idle` 呼吸眨眼、左/右奔跑、挥手致意、悬停欢呼跳跃、报错惊慌、托腮待机、敲代码/打字、审阅状态，以及 **16 方向罗盘鼠标凝视追踪**（第 9–10 行）。
+- **深浅双色官方 Chrome + Code 主题（`codex-theme-v1`）**
+  - 自动写入 `~/.codex/config.toml` 的 `[desktop]` 区块（含暗/亮背景色、强调色、Diff 语义色与代码主题 ID），同时输出可复制的 `codex-theme-v1:...` 分享串，便于在 **Settings → Appearance → Import Theme** 手动导入。
+
+### Codex Desktop 安装与切换
+
+```bash
+# 安装全部 3 位动态桌宠，并默认激活白龙娘 GPT（宽度 160px）与配套深浅主题
+sh codex-desktop/install.sh
+
+# 或指定其他默认角色与桌宠尺寸（80..224 px）
+sh codex-desktop/install.sh --character gemini --size 160
+sh codex-desktop/install.sh --character claude --size 160
+
+# 仅安装 3 位桌宠，不改动当前 Chrome/Code 主题配色
+sh codex-desktop/install.sh --pets-only
+```
+
+重启 Codex Desktop（在 **Settings → Pets** 中开启桌宠显示）即可看到悬浮小人，并可随时在设置中切换三位角色。
+
+---
+
+## Claude Desktop & Claude Code 原生主题插件
+
+基于 Anthropic 官方 Claude Code / Claude Desktop Mod SDK（`make-colors.js`、`$.theme.set`、`Backdrop`、`AbovePrompt`、`Pane`、斜杠命令）打造的原生主题插件 `hajimi-ai-theme`，通过官方 `claude plugin validate`（**0 错误、0 警告**）与 `claude plugin test` 全量校验。
+
+### 特性一览
+
+- **三角色深浅双色高对比度配色**：默认 **克劳德大小姐**（古典书房暖琥珀金），随时切换 **Gemini 娘**（星夜紫晶）与 **白龙娘 GPT**（翠青极光），全部色板经官方 `make-colors.js` 校验满足 WCAG 对比度。
+- **纯矢量动态双模式背景（Pure-Vector Animated Backdrop）**：严格遵循 Claude Desktop 官方矢量规范（单图 `< 55 KB`、零外链/位图、响应系统减少动态设置），右下角呈现三位角色专属缓慢呼吸的矢量建筑窗景与纹章，左侧阅读区保持绝对纯净无干扰。
+- **轻量合成音效 + 实时陪伴状态条 + 侧栏控制面板**：内置角色专属轻柔环境底噪与交互提示音（发送/调用工具/压缩/完成/提问/报错/点击），输入栏上方 `AbovePrompt` 状态条随 `session.start` / `prompt.submit` / `tool.call` / `turn.complete` 实时变化台词，并提供可交互侧栏控制面板 `Pane`。
+
+### Claude Desktop & Claude Code 安装与指令
+
+```bash
+# 软链安装至 ~/.claude/skills/hajimi-ai-theme（下次新会话自动加载）
+sh claude-desktop/install.sh
+
+# 可选：使用官方 Claude CLI 校验清单、类型、对比度与单元测试
+claude plugin validate ./claude-desktop
+claude plugin test ./claude-desktop
+```
+
+重启 Claude Desktop 或打开新会话后即可使用 `/hajimi` 指令：
+- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` — 切换当前角色配色、动态矢量背景与音效
+- `/hajimi panel` — 打开侧栏交互控制面板
+- `/hajimi sound` — 开关轻柔合成环境音与提示音
+- `/hajimi band` — 显示或隐藏输入栏上方的陪伴状态条
+- `/hajimi off` — 立即恢复 Claude 默认原生主题
+
+---
+
 ## 许可证与致谢（License & Credits）
 
-- **代码、主题配置、脚本、钩子与技能**：采用 **[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。
+- **代码、主题配置、脚本、钩子与技能**：采用 **[MIT License](./LICENSE)**（`SPDX-License-Identifier: MIT`）。
 - **角色美术署名与二次创作说明**：详见 [CREDITS.md](./CREDITS.md)。角色原设归 **ZipZipPipe（胖次狐）** 所有，表情切片整理自开源项目 `lmy414/ai-chan-sheets`（CC BY-NC-SA 4.0）；相关衍生美术素材继续遵循原作者非商用共享协议。
