@@ -23,13 +23,14 @@
   container-type: size;
 }
 .hajimi-portrait,
-.hajimi-arms,
+.hajimi-left,
+.hajimi-right,
 .hajimi-face {
   /* 1/32px steps keep every frame of the atlas on whole pixels. */
   --k: round(down, min(1px, 56cqw / 1024, 100cqh / 1536), 0.03125px);
   position: absolute;
   background: var(--hajimi-atlas) no-repeat;
-  background-size: calc(8192 * var(--k)) calc(7392 * var(--k));
+  background-size: calc(var(--atlas-w) * var(--k)) calc(var(--atlas-h) * var(--k));
 }
 .hajimi-portrait {
   right: 0;
@@ -40,7 +41,7 @@
   mask-image: linear-gradient(90deg, transparent, #000 6%), linear-gradient(180deg, transparent, #000 5%);
   mask-composite: intersect;
 }
-.hajimi-arms {
+.hajimi-left {
   display: var(--p-display, none);
   right: calc((1024 - var(--p-x) - var(--p-w)) * var(--k));
   bottom: calc((1536 - var(--p-y) - var(--p-h)) * var(--k));
@@ -49,6 +50,15 @@
   clip-path: inset(calc(2 * var(--k)));
   mask-image: linear-gradient(90deg, transparent, #000 calc(max(0, 62 - var(--p-x)) * var(--k)));
   animation: var(--p-anim, none);
+}
+.hajimi-right {
+  display: var(--r-display, none);
+  right: calc((1024 - var(--r-x) - var(--r-w)) * var(--k));
+  bottom: calc((1536 - var(--r-y) - var(--r-h)) * var(--k));
+  width: calc(var(--r-w) * var(--k));
+  height: calc(var(--r-h) * var(--k));
+  clip-path: inset(calc(2 * var(--k)));
+  animation: var(--r-anim, none);
 }
 .hajimi-face {
   visibility: var(--b-vis, hidden);
@@ -98,7 +108,8 @@ body[data-hajimi-hidden] .hajimi-stage {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hajimi-arms,
+  .hajimi-left,
+  .hajimi-right,
   .hajimi-face { display: none; }
 }
 
@@ -135,8 +146,8 @@ body[data-hajimi-hidden] .hajimi-stage {
   height: var(--av);
   /* One 320-unit cell of the atlas, scaled to the portrait's size. */
   background: var(--hajimi-atlas) no-repeat;
-  background-size: calc(8192 / 320 * var(--av)) calc(7392 / 320 * var(--av));
-  background-position: calc(var(--av-x) / -320 * var(--av)) calc(6528 / -320 * var(--av));
+  background-size: calc(var(--atlas-w) / 320 * var(--av)) calc(var(--atlas-h) / 320 * var(--av));
+  background-position: calc(var(--av-x) / -320 * var(--av)) calc(var(--av-y) / -320 * var(--av));
   filter: drop-shadow(0 1px 3px rgb(4 6 18 / 0.3));
   pointer-events: none;
 }

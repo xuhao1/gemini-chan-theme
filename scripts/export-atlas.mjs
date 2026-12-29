@@ -117,8 +117,23 @@ async function companions() {
   }
 }
 
-const parts = ['arms', 'face']
-const loopMs = layout.typing.beats.reduce((sum, [, ms]) => sum + ms, 0)
+// Typing is drawn in up to three independent patches. Claude-ojousama's hands share one.
+const parts = (id) => Object.keys(layout.typing[id])
+
+// Two passes at different speeds with a pause after each. The three loops have different lengths,
+// so hands and eyes never fall into step.
+function timeline(id, part) {
+  const { frames } = layout.typing[id][part]
+  const [first, rest, second, pause] = layout.typing.rhythm[part]
+  const steps = []
+  for (const [ms, hold] of [
+    [first, rest],
+    [second, pause],
+  ]) {
+    for (let i = 0; i < frames; i++) steps.push([i, ms + (i === frames - 1 ? hold : 0)])
+  }
+  return { steps, total: steps.reduce((sum, [, ms]) => sum + ms, 0) }
+}
 
 // Every conversation state, in rising priority, with the scene it shows.
 const states = {
@@ -148,10 +163,10 @@ function portrait(id, scene) {
   return [(n % layout.columns) * pw, Math.floor(n / layout.columns) * ph]
 }
 
-// Redrawn keyframes sit side by side.
-function cell(id, part, name) {
-  const [x, y, w, h] = layout.typing[id][part].strip
-  return [x + layout.typing.frames.indexOf(name) * w, y, w, h]
+function cell(id, part, i) {
+  const { strip, columns } = layout.typing[id][part]
+  const [x, y, w, h] = strip
+  return [x + (i % columns) * w, y + Math.floor(i / columns) * h, w, h]
 }
 
 function expression(key) {
@@ -161,37 +176,42 @@ function expression(key) {
   return [x + (n % columns) * w, y + Math.floor(n / columns) * h, w, h]
 }
 
-// Each drawing is held, then replaced. Nothing is interpolated between them.
+// Every step shows one drawn frame. Nothing is interpolated between them.
 function keyframes(id, part) {
+  const { steps, total } = timeline(id, part)
+  const times = new Map()
   let at = 0
-  const { beats } = layout.typing
-  const body = [...beats, beats[0]].map(([name, ms]) => {
-    const [x, y] = cell(id, part, name)
-    const percent = +((Math.min(at, loopMs) / loopMs) * 100).toFixed(2)
+  for (const [i, ms] of [...steps, [0, 0]]) {
+    times.set(i, [...(times.get(i) ?? []), +((at / total) * 100).toFixed(2) + '%'])
     at += ms
-    return `${percent}%{background-position:calc(-${x}*var(--k)) calc(-${y}*var(--k))}`
+  }
+  const body = [...times].map(([i, list]) => {
+    const [x, y] = cell(id, part, i)
+    return `${list.join()}{background-position:calc(-${x}*var(--k)) calc(-${y}*var(--k))}`
   })
   return `@keyframes hajimi-${id}-${part}{${body.join('')}}`
 }
 
-// CSS variables for one character in one state: portrait, action patch, face patch and caption.
+// CSS variables for one character in one state: portrait, left hand (p), right hand (r), face (b), caption.
 function stateVars(id, state, mode) {
   const scene = sceneOf(id, state)
   const [bx, by] = portrait(id, scene)
   const patch = (p, [x, y], [w, h]) => `--${p}-x:${x};--${p}-y:${y};--${p}-w:${w};--${p}-h:${h};`
   let vars = `--base-ax:${bx};--base-ay:${by};`
-  const loop = (part) => `hajimi-${id}-${part} ${loopMs}ms step-end infinite`
   const face = cast[id].expressions[scene]
   if (state === 'typing') {
-    const { arms, face } = layout.typing[id]
-    vars += `--p-display:block;${patch('p', arms[mode], arms.strip.slice(2))}--p-anim:${loop('arms')};`
-    vars += `--b-vis:visible;--b-op:1;${patch('b', face[mode], face.strip.slice(2))}--b-anim:${loop('face')};`
+    const clip = (p, part) =>
+      patch(p, layout.typing[id][part][mode], layout.typing[id][part].strip.slice(2)) +
+      `--${p}-anim:hajimi-${id}-${part} ${timeline(id, part).total}ms step-end infinite;`
+    vars += '--p-display:block;' + clip('p', 'left')
+    vars += layout.typing[id].right ? '--r-display:block;' + clip('r', 'right') : '--r-display:none;'
+    vars += '--b-vis:visible;--b-op:1;' + clip('b', 'face')
   } else if (face) {
     const [ax, ay, w, h] = expression(`${id}.${scene}`)
-    vars += `--p-display:none;--b-vis:visible;--b-op:0;${patch('b', face[mode], [w, h])}--b-ax:${ax};--b-ay:${ay};`
+    vars += `--p-display:none;--r-display:none;--b-vis:visible;--b-op:0;${patch('b', face[mode], [w, h])}--b-ax:${ax};--b-ay:${ay};`
     vars += `--b-anim:hajimi-${face.motion} ${face.every} step-end infinite;`
   } else {
-    vars += '--p-display:none;--b-vis:hidden;--b-anim:none;'
+    vars += '--p-display:none;--r-display:none;--b-vis:hidden;--b-anim:none;'
   }
   return vars + `--pill-msg:"${cast[id].lines[state]}";`
 }
@@ -208,6 +228,8 @@ function lookVars(id, mode) {
     `--av-x:${bust(id)};--spk-note:"${mark} ${name} · ${note}";--spk-think:"${mark} ${name} · ${think}";`
   )
 }
+
+const sheetVars = `--atlas-w:${layout.width};--atlas-h:${layout.height};--av-y:${layout.busts.strip[1]};`
 
 // T3 shows its state only through the DOM, so each state needs a selector.
 const busy = 'button[aria-label="Stop generation"], button[aria-label*="停止"]'
@@ -236,8 +258,8 @@ function theme(mode) {
   const path = 't3-code/hajimi-gemini-' + mode + '.json'
   const data = JSON.parse(readFileSync(path))
   const rules = [
-    ...layout.characters.flatMap((id) => parts.map((part) => keyframes(id, part))),
-    `[data-chat-column]{--av-x:${bust(layout.characters[0])};}`,
+    ...layout.characters.flatMap((id) => parts(id).map((part) => keyframes(id, part))),
+    `[data-chat-column]{${sheetVars}--av-x:${bust(layout.characters[0])};}`,
     ...layout.characters.slice(1).map((id) => `[data-chat-column]${t3Model(id)}{${lookVars(id, mode)}}`),
     ...Object.keys(states).flatMap((state) =>
       layout.characters.map(
@@ -254,7 +276,8 @@ function theme(mode) {
 
 // DeepSeek Harness runs plugin code, so its state arrives as two body attributes.
 function harness() {
-  const rules = layout.characters.flatMap((id) => parts.map((part) => keyframes(id, part)))
+  const rules = layout.characters.flatMap((id) => parts(id).map((part) => keyframes(id, part)))
+  rules.push(`body{${sheetVars}}`)
   for (const mode of modes) {
     const body = mode === 'dark' ? 'body[data-ds-dark-theme]' : 'body:not([data-ds-dark-theme])'
     rules.push(`${body}{--hajimi-atlas:url(${mode}.webp)}`)
@@ -275,10 +298,11 @@ function harness() {
 }
 
 async function wallpaper(mode, state, scene, delays) {
-  const motion = scene === 'typing' ? layout.typing.beats : null
-  const delay = motion ? motion.map(([, ms]) => ms) : delays
+  // The animated wallpaper is a short loop at a steady pace: hands offset by five frames, one glance.
+  const motion = scene === 'typing' ? Array.from({ length: 24 }, (_, i) => i) : null
+  const delay = motion ? motion.map(() => 100) : delays
   const frames = delay.length
-  const width = 3200
+  const width = motion ? 2240 : 3200
   const height = (width * 5) / 8
   const raw = { width, height, channels: 3 }
   const color = mode === 'dark' ? '#0E1020' : '#F1F5FC'
@@ -298,10 +322,11 @@ async function wallpaper(mode, state, scene, delays) {
   for (let i = 0; i < frames; i++) {
     const layers = []
     if (motion) {
-      for (const part of parts) {
+      const now = { left: i % 12, right: (i + 5) % 12, face: Math.max(0, i - 12) }
+      for (const part of parts('gemini')) {
         const [left, top] = layout.typing.gemini[part][mode]
         const input = await sharp(source(mode))
-          .extract(rect(...cell('gemini', part, motion[i][0])))
+          .extract(rect(...cell('gemini', part, now[part])))
           .png()
           .toBuffer()
         layers.push({ left, top, input })

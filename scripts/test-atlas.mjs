@@ -11,13 +11,12 @@ const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const layout = json('assets/atlas/layout.json')
 const cast = json('assets/atlas/cast.json')
 
-const parts = ['arms', 'face']
-const { frames, beats } = layout.typing
-const total = beats.reduce((sum, [, ms]) => sum + ms, 0)
+const { rhythm } = layout.typing
+const parts = (id) => Object.keys(layout.typing[id])
 
-function cell(id, part, name) {
-  const [x, y, w] = layout.typing[id][part].strip
-  return [x + frames.indexOf(name) * w, y]
+function cell(id, part, i) {
+  const { strip, columns } = layout.typing[id][part]
+  return [strip[0] + (i % columns) * strip[2], strip[1] + Math.floor(i / columns) * strip[3]]
 }
 
 function portrait(id, scene) {
@@ -27,9 +26,9 @@ function portrait(id, scene) {
   return [(n % layout.columns) * layout.portrait[0], Math.floor(n / layout.columns) * layout.portrait[1]]
 }
 
-// Every keyframe must be a visibly different drawing, yet meet the portrait without a seam.
-function checkFrames(atlas, id, mode, part) {
-  const { strip, [mode]: at } = layout.typing[id][part]
+// A clip has to move, move in small steps, and meet the portrait without a seam.
+function checkClip(atlas, id, mode, part) {
+  const { strip, frames, [mode]: at } = layout.typing[id][part]
   const [, , w, h] = strip
   const [pw, ph] = layout.portrait
   const [sx, sy] = portrait(id, 'typing')
@@ -42,8 +41,8 @@ function checkFrames(atlas, id, mode, part) {
     return Buffer.concat(rows)
   }
   const still = read([sx + at[0], sy + at[1]])
-  const drawn = new Map(frames.map((name) => [name, read(cell(id, part, name))]))
-  const differs = (one, two, keep = () => true) => {
+  const drawn = Array.from({ length: frames }, (_, i) => read(cell(id, part, i)))
+  const share = (one, two, keep = () => true) => {
     let count = 0
     let size = 0
     for (let y = 0; y < h; y++) {
@@ -51,39 +50,30 @@ function checkFrames(atlas, id, mode, part) {
         if (!keep(x, y)) continue
         const i = (y * w + x) * 3
         size++
-        if (
+        const d =
           Math.abs(one[i] - two[i]) +
-            Math.abs(one[i + 1] - two[i + 1]) +
-            Math.abs(one[i + 2] - two[i + 2]) >
-          90
-        )
-          count++
+          Math.abs(one[i + 1] - two[i + 1]) +
+          Math.abs(one[i + 2] - two[i + 2])
+        if (d > 90) count++
       }
     }
     return count / size
   }
   const label = `${mode} ${id} ${part}`
-  // Portrait edges are cropped by the window, and overlapping patches show the same drawing.
-  // Everywhere else a patch edge has to match the portrait.
-  const other = layout.typing[id][part === 'arms' ? 'face' : 'arms']
-  const [ox, oy] = other[mode]
-  const [, , ow, oh] = other.strip
-  const covered = (x, y) => x > ox && x < ox + ow && y > oy && y < oy + oh
+  // Portrait edges are cropped by the window. Patch edges inside the portrait must match it.
   const rim = (x, y) =>
-    !covered(at[0] + x, at[1] + y) &&
-    ((x < 3 && at[0] > 0) ||
-      (x >= w - 3 && at[0] + w < pw) ||
-      (y < 3 && at[1] > 0) ||
-      (y >= h - 3 && at[1] + h < ph))
-  for (const [name, frame] of drawn) {
-    assert(differs(frame, still, rim) < 0.005, `${label} ${name}: visible seam against the portrait`)
-    assert(differs(frame, still) > 0.02, `${label} ${name}: nothing was redrawn`)
+    (x < 3 && at[0] > 0) ||
+    (x >= w - 3 && at[0] + w < pw) ||
+    (y < 3 && at[1] > 0) ||
+    (y >= h - 3 && at[1] + h < ph)
+  const steps = drawn.map((frame, i) => share(frame, drawn[(i + 1) % frames]))
+  for (const [i, frame] of drawn.entries()) {
+    assert(share(frame, still, rim) < 0.002, `${label} ${i}: visible seam against the portrait`)
+    // Cutting between separate poses changes 27% to 62% of a hand patch. Drawn motion stays far below.
+    assert(steps[i] < 0.2, `${label}: frame ${i} to ${(i + 1) % frames} jumps (${steps[i]})`)
   }
-  for (const [i, [name]] of beats.entries()) {
-    const [next] = beats[(i + 1) % beats.length]
-    const share = differs(drawn.get(name), drawn.get(next))
-    assert(share > 0.02, `${label}: ${name} and ${next} look the same (${share})`)
-  }
+  assert(Math.max(...steps) > 0.006, label + ': nothing moves')
+  assert(steps.filter((v) => v > 0.001).length >= frames / 2, label + ': too few frames move')
 }
 
 const dir = mkdtempSync(join(tmpdir(), 'hajimi-test-'))
@@ -131,25 +121,30 @@ try {
     assert.deepEqual([...seen].sort(), drawn.sort())
     assert(css.length <= 100_000)
     for (const id of layout.characters) {
-      for (const part of parts) {
-        const { strip, [mode]: at } = layout.typing[id][part]
+      for (const part of parts(id)) {
+        const { strip, frames, columns, [mode]: at } = layout.typing[id][part]
         const [ax, ay, w, h] = strip
         // The CSS scale moves in 1/32px steps, so this grid keeps every frame on whole pixels.
         for (const v of [...strip, ...at])
           assert.equal(v % 32, 0, `${mode} ${id} ${part}: ${v} is off the grid`)
-        assert(ax + w * frames.length <= meta.width && ay + h <= meta.height)
+        assert(ax + w * columns <= meta.width && ay + h * Math.ceil(frames / columns) <= meta.height)
         assert(at[0] + w <= pw && at[1] + h <= ph)
-        const p = part === 'arms' ? 'p' : 'b'
+        const p = { left: 'p', right: 'r', face: 'b' }[part]
+        const [first, rest, second, pause] = rhythm[part]
+        const total = frames * (first + second) + rest + pause
         const values = [...at, w, h]
         const vars = ['x', 'y', 'w', 'h'].map((k, i) => `--${p}-${k}:${values[i]};`)
-        assert(css.includes(vars.join('')), `${mode} ${id} ${part}: stale CSS, run the build`)
-        assert(css.includes(`--${p}-anim:hajimi-${id}-${part} ${total}ms step-end infinite;`))
+        const anim = `--${p}-anim:hajimi-${id}-${part} ${total}ms step-end infinite;`
+        assert(css.includes(vars.join('') + anim), `${mode} ${id} ${part}: stale CSS, run the build`)
         const steps = css.match(new RegExp(`@keyframes hajimi-${id}-${part}\\{(.*)\\}\\n`))[1]
-        const found = [...steps.matchAll(/[\d.]+%\{[^}]*?-(\d+)\*[^}]*?-(\d+)\*[^}]*\}/g)]
+        const found = [...steps.matchAll(/([\d.%,]+)\{[^}]*?-(\d+)\*[^}]*?-(\d+)\*[^}]*\}/g)]
         assert.deepEqual(
-          found.map(([, x, y]) => [+x, +y]),
-          [...beats, beats[0]].map(([name]) => cell(id, part, name)),
+          found.map(([, , x, y]) => [+x, +y]),
+          Array.from({ length: frames }, (_, i) => cell(id, part, i)),
         )
+        const times = found.flatMap(([, list]) => list.split(',').map(parseFloat))
+        assert.equal(new Set(times).size, frames * 2 + 1)
+        assert.equal(Math.max(...times), 100)
       }
       const [bx, by, bw, bh] = layout.busts.strip
       const left = bx + layout.characters.indexOf(id) * bw
@@ -168,15 +163,12 @@ try {
         assert(alpha(0, i) < 12 && alpha(bw - 1, i) < 12, id + ' portrait is cut')
     }
     const atlas = await sharp(path).removeAlpha().raw().toBuffer()
-    for (const id of layout.characters) for (const part of parts) checkFrames(atlas, id, mode, part)
+    for (const id of layout.characters) for (const part of parts(id)) checkClip(atlas, id, mode, part)
     assert.match(css, /container: hajimi-chat \/ size/)
     assert.match(css, /@container hajimi-chat \(max-width: \d+px\)/)
     assert.doesNotMatch(css, /base64/)
     const state = (name) => sharp('assets/states/chat-' + name + '-' + mode + '.webp').metadata()
-    assert.deepEqual(
-      (await state('typing')).delay,
-      beats.map(([, ms]) => ms),
-    )
+    assert.deepEqual((await state('typing')).delay, Array(24).fill(100))
     assert.equal((await state('idle')).pages, 2)
     assert.equal((await state('idle-static')).pages ?? 1, 1)
     assert(
@@ -204,9 +196,7 @@ try {
       assert.equal(sheet.split(rule).length, 3, rule + ' must exist for dark and light')
     }
   }
-  console.log(
-    'Atlas, redrawn keyframes, timing, DeepSeek Harness host and isolated installations passed.',
-  )
+  console.log('Atlas, animation clips, timing, DeepSeek Harness host and isolated installations passed.')
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }

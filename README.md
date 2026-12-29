@@ -22,7 +22,7 @@ Everything uses each client's official theme, plugin or pet interface. No client
 
 | Model | Character | While writing code |
 |---|---|---|
-| Gemini and anything else | **Gemini-chan** | Prism keyboard, lifts a hand, winks, laughs |
+| Gemini and anything else | **Gemini-chan** | Prism keyboard, light finger strokes, glances down and smiles |
 | Claude, Opus, Sonnet, Haiku, Fable | **Claude-ojousama** | Vintage typewriter, cool and focused |
 | GPT, Codex, Astra, Sol, Terra, Luna | **White-Dragon GPT-chan** | Two rows of floating crystal keys |
 | DeepSeek | **DeepSeek-chan** | Water-glass keyboard, puffed cheeks |
@@ -68,7 +68,7 @@ All clients read the same [cast table](./assets/atlas/cast.json) and [shared atl
   - **Bashful Claude refusal (respectful & non-blocking)**: When switching to a Claude model, Gemini-chan shifts to a shy, bashful expression and hides by the window (`"Uhh… picking Claude makes me shy… I respect your choice though, I'll wait by the window >_<"`). **Never blocks chat or tool execution**, and perks right back up when returning to Gemini/element models.
 - **Official `hooks.json` Live Reactions (Zero Permanent Sidebar, Zero Client Patching)**
   - **Contextual speech bubbles**: Reacts to edited/read filenames, test runs and green passes, `git push`, web search, subagent launches, multi-turn debugging, and comeback victories after repeated errors.
-  - **Character animation** uses the same typing keyframes, idle blink and tools portrait as T3. The 3200×2000 typing wallpaper holds each of its four drawings for 0.3 to 0.46 s, with the arms and expression redrawn every time. Time-specific scenes and reactions remain exclusive to Antigravity.
+  - **Character animation** uses the same typing animation, idle blink and tools portrait as T3. The 2240×1400 typing wallpaper is a loop of 24 frames at 0.1 s each. Time-specific scenes and reactions remain exclusive to Antigravity.
   - **Motion** defaults to smart with a static composer and animated WebP. Discrete adds walking and caption changes. Off selects static illustrations.
   - **Soft wind-chime audio & long-task notifications**: 5 gentle music-box / wind-chime `.wav` cues that follow macOS system volume and Do Not Disturb; long tasks (default >= 45s, 60s cooldown) chime softly and send a macOS notification.
   - **Bond leveling & `/hajimi` skill**: Supports head-pats, fish-treat feeding, 4 dialogue personalities (`sweet` / `tsundere` / `architect` / `zen`), gentle Pomodoro break reminders, scene previews, and an optional lightweight companion persona (default `off`, zero context pollution).
@@ -107,11 +107,11 @@ Each native T3 theme uses CSS and one shared atlas for its appearance.
 - **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
   - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
   - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
-- **Four characters and 32 portraits** at 1024×1536 each. Gemini-chan, Claude-ojousama and GPT-chan have nine scenes, DeepSeek-chan has five and reuses them for the remaining states. Each 8192×7392 atlas takes about 231 MiB when decoded to RGBA.
+- **Four characters and 32 portraits** at 1024×1536 each. Gemini-chan, Claude-ojousama and GPT-chan have nine scenes, DeepSeek-chan has five and reuses them for the remaining states. Each 8192×7552 atlas takes about 236 MiB when decoded to RGBA.
   - The portrait sits behind the conversation. At window widths up to 1120px the status pill hides and the portrait is dimmed as a whole.
   - When the chat area is 1800px wide or less, text overlaps the portrait, so full replies get a bubble. Wider windows stay unboxed.
   - The model picker selects Gemini with a prism keyboard, Claude with a vintage typewriter, GPT with two rows of crystal keys, or DeepSeek with a water-glass keyboard.
-  - The typing animation plays only during active work: left hand up, right hand up, both hands down, with the expression changing each time. Every picture is a full redraw held for 0.3 to 0.46 s, without morphing in between. Idle portraits blink occasionally. Reduced motion disables both layers.
+  - The typing animation plays only during active work. Wrists stay almost still while single fingers take turns on the keys with a short pause now and then, and the eyes drop to the keyboard, blink and look up. Each character has 21 to 36 hand-drawn style frames per appearance. Left hand, right hand and face loop separately at different lengths. Idle portraits blink occasionally. Reduced motion disables both layers.
   - Presentation requires a streaming final row and a running turn, with no working row or open terminal.
 - **Zero-Intrusion Periodic Table Model Picker Skin & Automatic Element Spectrum (Pure CSS)**
   - **Element & Character Tile Model Button**: Automatically detects the active model via `[data-chat-provider-model-picker="true"][aria-label]` and stamps a miniature Periodic Table or character emblem (`1 H`, `2 He`, `6 C`, `10 Ne`, `18 Ar`, `32 Ge`, `☀ Claude`, `✦ GPT`, `✦ DS`) onto the composer model trigger.
@@ -123,7 +123,7 @@ Each native T3 theme uses CSS and one shared atlas for its appearance.
 | # | T3 Code Live State | Gemini-chan (Observatory) | Claude-ojousama (Classical Library) | GPT-chan (White Dragon · Cloud Pavilion) | DeepSeek-chan (Marine Observatory) |
 |---|---|---|---|---|---|
 | 1 | Idle in active chat | Warm starlight teacup | Gilt porcelain afternoon tea & open tome | Translucent floral teacup & sleeping cloud spirit | Warm sea-blue tea, tail swaying |
-| 2 | AI working / coding | Hands take turns on a prism keyboard, with a wink and a laugh | Hands take turns at the typewriter, glancing up, eyes closed | Hands take turns over two rows of crystal keys that light up on contact | Lifting, striking and laughing over a water-glass keyboard |
+| 2 | AI working / coding | Light finger strokes on a prism keyboard, looking down, blinking, smiling up | Both hands take turns at the typewriter, keys sinking and springing back | Touching crystal keys like a pianist, each lighting up on contact | Pursed lips over a water-glass keyboard, then looking up with a laugh |
 | 3 | Terminal / tool use | Swiping midair holographic waveforms | Golden brass astrolabe + open tome | Emerald 6-petal orbital crystal matrix | Same as typing |
 | 4 | Streaming reply | Presenting glowing crystal tablet | Presenting wax-sealed sunburst scroll | Presenting spinning emerald rosette & cloud spirit | Holding up a sphere of water-light with a tiny whale |
 | 5 | User typing / voice | Leaning in with stylus & crystal notebook | Listening with gold feather quill & leather journal | Leaning in tracing luminous frost-crystal scroll | Wide-eyed, writing the logbook with a crystal pen |

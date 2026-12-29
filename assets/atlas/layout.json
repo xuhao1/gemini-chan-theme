@@ -1,27 +1,29 @@
 {
   "width": 8192,
-  "height": 7392,
+  "height": 7552,
   "portrait": [1024, 1536],
   "columns": 8,
   "characters": ["gemini", "claude", "gpt", "deepseek"],
   "typing": {
-    "frames": ["a", "b", "c"],
-    "beats": [["a", 320], ["b", 320], ["a", 300], ["c", 460]],
+    "rhythm": {"left": [95, 260, 82, 520], "right": [88, 430, 104, 170], "face": [105, 1700, 95, 2600]},
     "gemini": {
-      "arms": {"strip": [0, 6848, 960, 544], "dark": [64, 864], "light": [64, 896]},
-      "face": {"strip": [5472, 6848, 320, 256], "dark": [416, 704], "light": [384, 704]}
+      "left": {"strip": [0, 6912, 288, 224], "frames": 12, "columns": 12, "dark": [128, 1120], "light": [224, 1152]},
+      "right": {"strip": [0, 6688, 320, 224], "frames": 12, "columns": 12, "dark": [512, 1184], "light": [544, 1216]},
+      "face": {"strip": [3456, 7040, 288, 224], "frames": 12, "columns": 12, "dark": [448, 704], "light": [416, 768]}
     },
     "claude": {
-      "arms": {"strip": [2880, 6848, 864, 544], "dark": [160, 832], "light": [160, 832]},
-      "face": {"strip": [6432, 6848, 320, 256], "dark": [512, 448], "light": [512, 480]}
+      "left": {"strip": [0, 6432, 384, 256], "frames": 9, "columns": 9, "dark": [256, 992], "light": [224, 1024]},
+      "face": {"strip": [0, 7360, 224, 192], "frames": 12, "columns": 12, "dark": [544, 480], "light": [544, 544]}
     },
     "gpt": {
-      "arms": {"strip": [0, 6144, 1024, 704], "dark": [0, 608], "light": [0, 736]},
-      "face": {"strip": [6432, 7104, 320, 256], "dark": [512, 512], "light": [480, 544]}
+      "left": {"strip": [0, 7136, 288, 224], "frames": 12, "columns": 12, "dark": [64, 800], "light": [32, 1024]},
+      "right": {"strip": [3840, 6592, 320, 224], "frames": 12, "columns": 6, "dark": [544, 1120], "light": [416, 1152]},
+      "face": {"strip": [3456, 7264, 256, 192], "frames": 12, "columns": 12, "dark": [544, 576], "light": [512, 544]}
     },
     "deepseek": {
-      "arms": {"strip": [3072, 6144, 864, 640], "dark": [128, 768], "light": [128, 768]},
-      "face": {"strip": [5472, 7104, 320, 256], "dark": [416, 544], "light": [416, 544]}
+      "left": {"strip": [6912, 6848, 288, 192], "frames": 12, "columns": 4, "dark": [160, 1152], "light": [192, 1152]},
+      "right": {"strip": [3840, 6144, 352, 224], "frames": 12, "columns": 6, "dark": [480, 1184], "light": [512, 1184]},
+      "face": {"strip": [0, 6144, 320, 288], "frames": 12, "columns": 12, "dark": [416, 480], "light": [416, 480]}
     }
   },
   "expressions": {
@@ -29,7 +31,9 @@
     "columns": 4,
     "order": ["gemini.idle", "gemini.present", "claude.idle", "claude.wait", "claude.present", "gpt.idle", "deepseek.idle"]
   },
-  "busts": {"strip": [6144, 6528, 320, 320]},
+  "busts": {
+    "strip": [6144, 6528, 320, 320]
+  },
   "pet": {
     "cell": [192, 208],
     "rows": ["idle", "right", "left", "wave", "jump", "error", "wait", "typing", "review", "gazeTop", "gazeBottom"],
