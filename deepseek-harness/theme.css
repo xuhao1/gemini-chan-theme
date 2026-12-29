@@ -102,18 +102,21 @@ body[data-hajimi-hidden] .hajimi-stage {
   .hajimi-face { display: none; }
 }
 
-/* === Messages from the character on stage: portrait left, name above, bubble beside it === */
+/* === Messages from the character on stage: frameless bust left, name above, bubble beside it === */
 [data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden]),
 [data-chat-running] {
+  --av: 104px;
   position: relative;
-  padding: 24px 0 2px 64px;
+  box-sizing: border-box;
+  min-height: calc(var(--av) + 4px);
+  padding: 40px 0 2px calc(var(--av) + 4px);
 }
 [data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden])::before,
 [data-chat-running]::before {
   content: var(--spk-note);
   position: absolute;
-  top: 2px;
-  left: 65px;
+  top: 18px;
+  left: calc(var(--av) + 5px);
   color: var(--el-accent);
   font-size: 12px;
   font-weight: 600;
@@ -126,14 +129,16 @@ body[data-hajimi-hidden] .hajimi-stage {
 [data-chat-running]::after {
   content: '';
   position: absolute;
-  top: 2px;
+  top: 0;
   left: 0;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  corner-shape: round;
-  background: var(--av-img) center / cover no-repeat;
-  box-shadow: 0 2px 8px rgb(4 6 18 / 0.3);
+  width: var(--av);
+  height: var(--av);
+  /* One 320-unit cell of the atlas, scaled to the portrait's size. */
+  background: var(--hajimi-atlas) no-repeat;
+  background-size: calc(8192 / 320 * var(--av)) calc(7392 / 320 * var(--av));
+  background-position: calc(var(--av-x) / -320 * var(--av)) calc(6528 / -320 * var(--av));
+  filter: drop-shadow(0 1px 3px rgb(4 6 18 / 0.3));
+  pointer-events: none;
 }
 [data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden]) > [data-slot] > *,
 [data-chat-running] > :last-child {

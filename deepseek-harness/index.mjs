@@ -14,10 +14,6 @@ const css = 'text/css; charset=utf-8'
 const files = {
   'dark.webp': [atlas, image],
   'light.webp': [atlas, image],
-  'avatar-gemini.webp': [atlas, image],
-  'avatar-claude.webp': [atlas, image],
-  'avatar-gpt.webp': [atlas, image],
-  'avatar-deepseek.webp': [atlas, image],
   'cast.json': [atlas, 'application/json; charset=utf-8'],
   'theme.css': [here, css],
   'cast.generated.css': [here, css],

@@ -118,7 +118,7 @@ Each native T3 theme uses CSS and one shared atlas for its appearance.
   - Captions, the status pill, focus border and badges follow the selected model.
   - **Starlight Periodic Table Picker & Settings Badges**: Etches a crisp 18-column Periodic Table SVG watermark (highlighting `H / He / C / Ne / Ar / Ge`) inside `[data-model-picker-content]` without touching T3 Code's native search, virtual scrolling, or shortcuts, and adds element/character badges to `[data-model-slug]` rows in Settings.
 - **Character-Voiced Thinking Summary & Mid-Turn Commentary Speech Bubbles (Pure CSS)**
-  - Shows live thinking summaries (`work-live` / `thinking`) and progress notes between tool calls like a phone chat: portrait on the left, name above, bubble beside it. The name follows the model (`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演` / `✦ DeepSeek 娘 · 深潜札记`).
+  - Shows live thinking summaries (`work-live` / `thinking`) and every prose reply like a phone chat: a frameless bust on the left, name above, bubble beside it. Long reports with code, tables or headings get a bubble without a portrait. The name follows the model (`✦ 哈基米猫娘 · 思考随笔` / `☀ 克劳德大小姐 · 札记` / `✦ 白龙娘 · 推演` / `✦ DeepSeek 娘 · 深潜札记`).
 
 | # | T3 Code Live State | Gemini-chan (Observatory) | Claude-ojousama (Classical Library) | GPT-chan (White Dragon · Cloud Pavilion) | DeepSeek-chan (Marine Observatory) |
 |---|---|---|---|---|---|
@@ -172,7 +172,7 @@ npm --prefix scripts test
 Built on the official plugin interface. No client files are modified. Tested with DeepSeek Harness 0.4.0-rc.2.
 
 - **Four characters follow the session's model.** DeepSeek models bring DeepSeek-chan, who also covers models the table does not know.
-- **Chat portraits and bubbles**: every reply and the running indicator show a portrait, a name and a bubble.
+- **Chat portraits and bubbles**: every reply and the running indicator show a frameless bust, a name and a bubble.
 - **Typing animation**: the same keyframes as T3 play while the agent runs. Finished, error, writing and idle have their own pictures.
 - **Settings page**: keep one character on stage or hide the portrait under **Settings → 哈基米主题**.
 - With reduced motion enabled, only the still portrait is shown.

@@ -151,13 +151,27 @@ try {
           [...beats, beats[0]].map(([name]) => cell(id, part, name)),
         )
       }
-      assert(css.includes(`--av-${id}:url("data:image/webp;base64,`))
+      const [bx, by, bw, bh] = layout.busts.strip
+      const left = bx + layout.characters.indexOf(id) * bw
+      assert(css.includes(`--av-x:${left};`), id + ' has no chat portrait')
+      const { data } = await sharp(path)
+        .extract({ left, top: by, width: bw, height: bh })
+        .raw()
+        .toBuffer({ resolveWithObject: true })
+      const alpha = (x, y) => data[(y * bw + x) * 4 + 3]
+      assert.equal(data.length, bw * bh * 4)
+      assert(alpha(bw / 2, bh / 2) > 250, id + ' portrait must be opaque in the middle')
+      // Nothing may touch the cell's border, or the figure would look cut off.
+      for (let i = 0; i < bw; i++)
+        assert(alpha(i, bh - 1) < 12 && alpha(i, 0) < 12, id + ' portrait is cut')
+      for (let i = 0; i < bh; i++)
+        assert(alpha(0, i) < 12 && alpha(bw - 1, i) < 12, id + ' portrait is cut')
     }
     const atlas = await sharp(path).removeAlpha().raw().toBuffer()
     for (const id of layout.characters) for (const part of parts) checkFrames(atlas, id, mode, part)
     assert.match(css, /container: hajimi-chat \/ size/)
     assert.match(css, /@container hajimi-chat \(max-width: \d+px\)/)
-    assert.doesNotMatch(css, /--av-[xy]/)
+    assert.doesNotMatch(css, /base64/)
     const state = (name) => sharp('assets/states/chat-' + name + '-' + mode + '.webp').metadata()
     assert.deepEqual(
       (await state('typing')).delay,

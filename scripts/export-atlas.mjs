@@ -196,23 +196,17 @@ function stateVars(id, state, mode) {
   return vars + `--pill-msg:"${cast[id].lines[state]}";`
 }
 
+// Chat portraits share one row of the atlas, the only transparent part of it.
+const bust = (id) => layout.busts.strip[0] + layout.characters.indexOf(id) * layout.busts.strip[2]
+
 function lookVars(id, mode) {
   const { name, mark, badge, note, think, look } = cast[id]
   const c = look[mode]
   return (
     `--el-badge:"${badge}";--el-prefix:"${badge} · ";--el-accent:${c.accent};--el-border:${c.border};` +
     `--el-glow:${c.glow};--el-bg:${c.tint};--el-tile-bg:${c.tile};--bub-bg:${c.bubble};` +
-    `--av-img:var(--av-${id});--spk-note:"${mark} ${name} · ${note}";--spk-think:"${mark} ${name} · ${think}";`
+    `--av-x:${bust(id)};--spk-note:"${mark} ${name} · ${note}";--spk-think:"${mark} ${name} · ${think}";`
   )
-}
-
-// Chat portraits are small enough to travel inside the theme CSS.
-async function avatar(id) {
-  const data = await sharp(source('avatar-' + id))
-    .resize(144, 144)
-    .webp({ quality: 86, effort: 6, smartSubsample: true })
-    .toBuffer()
-  return `--av-${id}:url("data:image/webp;base64,${data.toString('base64')}");`
 }
 
 // T3 shows its state only through the DOM, so each state needs a selector.
@@ -238,13 +232,12 @@ const t3Model = (id) =>
     ? ''
     : `:where(:has(${cast[id].models.map((m) => `[data-chat-provider-model-picker="true"][aria-label*="${m}" i]`).join(', ')}))`
 
-async function theme(mode) {
+function theme(mode) {
   const path = 't3-code/hajimi-gemini-' + mode + '.json'
   const data = JSON.parse(readFileSync(path))
-  const heads = await Promise.all(layout.characters.map(avatar))
   const rules = [
     ...layout.characters.flatMap((id) => parts.map((part) => keyframes(id, part))),
-    `[data-chat-column]{${heads.join('')}}`,
+    `[data-chat-column]{--av-x:${bust(layout.characters[0])};}`,
     ...layout.characters.slice(1).map((id) => `[data-chat-column]${t3Model(id)}{${lookVars(id, mode)}}`),
     ...Object.keys(states).flatMap((state) =>
       layout.characters.map(
@@ -262,7 +255,6 @@ async function theme(mode) {
 // DeepSeek Harness runs plugin code, so its state arrives as two body attributes.
 function harness() {
   const rules = layout.characters.flatMap((id) => parts.map((part) => keyframes(id, part)))
-  rules.push(`body{${layout.characters.map((id) => `--av-${id}:url(avatar-${id}.webp);`).join('')}}`)
   for (const mode of modes) {
     const body = mode === 'dark' ? 'body[data-ds-dark-theme]' : 'body:not([data-ds-dark-theme])'
     rules.push(`${body}{--hajimi-atlas:url(${mode}.webp)}`)
@@ -299,6 +291,7 @@ async function wallpaper(mode, state, scene, delays) {
     <rect width="100%" height="100%" fill="url(#x)"/><rect width="100%" height="100%" fill="url(#y)"/></svg>`)
   const base = await sharp(source(mode))
     .extract(rect(...portrait('gemini', scene), pw, ph))
+    .removeAlpha()
     .raw()
     .toBuffer()
   const images = []
@@ -348,7 +341,7 @@ async function wallpaper(mode, state, scene, delays) {
 }
 
 async function portraits(mode) {
-  await theme(mode)
+  theme(mode)
   await Promise.all([
     wallpaper(mode, 'typing', 'typing'),
     wallpaper(mode, 'focused', 'tools', [0]),
@@ -360,6 +353,6 @@ async function portraits(mode) {
 if (!process.argv.includes('--portraits') && !process.argv.includes('--styles')) await companions()
 if (!process.argv.includes('--companions')) {
   harness()
-  if (process.argv.includes('--styles')) await Promise.all(modes.map(theme))
+  if (process.argv.includes('--styles')) modes.forEach(theme)
   else await Promise.all(modes.map(portraits))
 }

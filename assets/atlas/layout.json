@@ -29,6 +29,7 @@
     "columns": 4,
     "order": ["gemini.idle", "gemini.present", "claude.idle", "claude.wait", "claude.present", "gpt.idle", "deepseek.idle"]
   },
+  "busts": {"strip": [6144, 6528, 320, 320]},
   "pet": {
     "cell": [192, 208],
     "rows": ["idle", "right", "left", "wave", "jump", "error", "wait", "typing", "review", "gazeTop", "gazeBottom"],
