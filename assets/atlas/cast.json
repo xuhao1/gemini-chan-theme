@@ -13,8 +13,8 @@
       "light": {"accent": "#5A66E6", "border": "rgba(90,102,230,0.42)", "glow": "rgba(90,102,230,0.24)", "tint": "rgba(90,102,230,0.08)", "tile": "rgba(90,102,230,0.14)", "bubble": "rgba(250, 251, 255, 0.94)"}
     },
     "expressions": {
-      "idle": {"motion": "blink", "every": "4.10s", "dark": [352, 656], "light": [352, 672]},
-      "present": {"motion": "wink", "every": "4.65s", "dark": [384, 640], "light": [496, 688]}
+      "idle": {"motion": "blink", "dark": [352, 656], "light": [352, 672]},
+      "present": {"motion": "wink", "dark": [384, 640], "light": [496, 688]}
     }
   },
   "claude": {
@@ -31,9 +31,9 @@
       "light": {"accent": "#C96324", "border": "rgba(201,99,36,0.46)", "glow": "rgba(228,128,58,0.26)", "tint": "rgba(201,99,36,0.09)", "tile": "rgba(201,99,36,0.16)", "bubble": "rgba(255, 251, 245, 0.94)"}
     },
     "expressions": {
-      "idle": {"motion": "blink", "every": "4.15s", "dark": [416, 448], "light": [464, 496]},
-      "wait": {"motion": "pout", "every": "4.85s", "dark": [544, 480], "light": [544, 480]},
-      "present": {"motion": "wink", "every": "4.70s", "dark": [480, 432], "light": [400, 448]}
+      "idle": {"motion": "blink", "dark": [416, 448], "light": [464, 496]},
+      "wait": {"motion": "pout", "dark": [544, 480], "light": [544, 480]},
+      "present": {"motion": "wink", "dark": [480, 432], "light": [400, 448]}
     }
   },
   "gpt": {
@@ -50,7 +50,7 @@
       "light": {"accent": "#0F9A76", "border": "rgba(15,154,118,0.46)", "glow": "rgba(20,176,136,0.24)", "tint": "rgba(15,154,118,0.08)", "tile": "rgba(15,154,118,0.15)", "bubble": "rgba(245, 253, 251, 0.94)"}
     },
     "expressions": {
-      "idle": {"motion": "blink", "every": "4.25s", "dark": [400, 608], "light": [400, 528]}
+      "idle": {"motion": "blink", "dark": [400, 608], "light": [400, 528]}
     }
   },
   "deepseek": {
@@ -68,7 +68,7 @@
       "light": {"accent": "#1F78D8", "border": "rgba(31,120,216,0.44)", "glow": "rgba(42,140,236,0.24)", "tint": "rgba(31,120,216,0.08)", "tile": "rgba(31,120,216,0.15)", "bubble": "rgba(244, 249, 255, 0.94)"}
     },
     "expressions": {
-      "idle": {"motion": "blink", "every": "4.20s", "dark": [352, 544], "light": [352, 544]}
+      "idle": {"motion": "blink", "dark": [352, 544], "light": [352, 544]}
     }
   }
 }

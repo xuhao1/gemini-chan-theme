@@ -365,8 +365,8 @@ def resolve_chat_webp(right_state: str, mode: str, cfg: dict[str, Any], el: dict
             cand = f"assets/states/chat-idle-static-{mode}.webp"
             if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
                 return cand
-        elif right_state == "typing":
-            cand = f"assets/states/chat-focused-{mode}.webp"
+        elif right_state in ("typing", "focused"):
+            cand = f"assets/states/chat-focused-static-{mode}.webp"
             if os.path.isfile(os.path.join(PLUGIN_ROOT, cand)):
                 return cand
     if right_state == "idle":

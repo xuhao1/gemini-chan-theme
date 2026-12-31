@@ -1,38 +1,131 @@
 {
   "width": 8192,
-  "height": 7552,
+  "height": 11872,
   "portrait": [1024, 1536],
   "columns": 8,
   "characters": ["gemini", "claude", "gpt", "deepseek"],
-  "typing": {
-    "rhythm": {"left": [95, 260, 82, 520], "right": [88, 430, 104, 170], "face": [105, 1700, 95, 2600]},
+  "keys": {"lift": 70, "strike": 90, "release": 50, "beat": 210},
+  "clips": {
     "gemini": {
-      "left": {"strip": [0, 6912, 288, 224], "frames": 12, "columns": 12, "dark": [128, 1120], "light": [224, 1152]},
-      "right": {"strip": [0, 6688, 320, 224], "frames": 12, "columns": 12, "dark": [512, 1184], "light": [544, 1216]},
-      "face": {"strip": [3456, 7040, 288, 224], "frames": 12, "columns": 12, "dark": [448, 704], "light": [416, 768]}
+      "idle": {
+        "action": {"strip": [2720, 10656, 288, 192], "frames": 8, "columns": 3, "dark": [352, 864], "light": [384, 768], "passes": [[170, 4400]]}
+      },
+      "typing": {
+        "left": {"strip": [3776, 11168, 320, 288], "frames": 9, "columns": 9, "dark": [128, 1120], "light": [192, 1152], "score": "1.3.24..1.32.4.1..23.1.."},
+        "right": {"strip": [0, 11552, 320, 288], "frames": 9, "columns": 9, "dark": [512, 1120], "light": [544, 1184], "score": ".2.4.13..2.41.3.2..14.2."},
+        "face": {"strip": [3776, 9792, 288, 224], "frames": 12, "columns": 12, "dark": [448, 704], "light": [416, 768], "poses": [2, 4, 6], "play": [[0, 1900], [1, 110], [2, 900], [3, 140], [2, 700], [1, 110], [0, 2600], [1, 90], [3, 120], [1, 90]]}
+      },
+      "tools": {
+        "action": {"strip": [4352, 8064, 448, 416], "frames": 8, "columns": 8, "dark": [32, 608], "light": [0, 480], "passes": [[130, 900], [130, 1600]]}
+      },
+      "present": {
+        "action": {"strip": [2816, 8992, 384, 352], "frames": 8, "columns": 4, "dark": [32, 640], "light": [96, 672], "passes": [[170, 700], [170, 2200]]}
+      },
+      "notes": {
+        "action": {"strip": [0, 9216, 352, 320], "frames": 8, "columns": 8, "dark": [160, 992], "light": [160, 1056], "passes": [[170, 500], [150, 900]]}
+      },
+      "wait": {
+        "action": {"strip": [0, 10656, 288, 320], "frames": 5, "columns": 5, "dark": [736, 704], "light": [736, 800], "swing": true, "passes": [[110, 0], [100, 500]]}
+      },
+      "plan": {
+        "action": {"strip": [3776, 11456, 224, 288], "frames": 8, "columns": 8, "dark": [128, 672], "light": [128, 640], "passes": [[190, 1400], [170, 2400]]}
+      },
+      "error": {
+        "action": {"strip": [0, 6688, 480, 416], "frames": 8, "columns": 8, "dark": [288, 960], "light": [320, 992], "passes": [[140, 300], [110, 700]]}
+      },
+      "welcome": {
+        "action": {"strip": [3776, 10592, 384, 384], "frames": 8, "columns": 8, "dark": [96, 544], "light": [32, 608], "passes": [[120, 0], [120, 1600]]}
+      }
     },
     "claude": {
-      "left": {"strip": [0, 6432, 384, 256], "frames": 9, "columns": 9, "dark": [256, 992], "light": [224, 1024]},
-      "face": {"strip": [0, 7360, 224, 192], "frames": 12, "columns": 12, "dark": [544, 480], "light": [544, 544]}
+      "idle": {
+        "action": {"strip": [0, 7584, 384, 480], "frames": 8, "columns": 8, "dark": [256, 576], "light": [256, 672], "passes": [[190, 4200]]}
+      },
+      "typing": {
+        "left": {"strip": [0, 10976, 224, 192], "frames": 7, "columns": 4, "dark": [256, 1024], "light": [224, 1056], "score": "1.3.21..1.32.3.1..23.1.."},
+        "right": {"strip": [6912, 11008, 256, 224], "frames": 9, "columns": 5, "dark": [384, 1088], "light": [384, 1120], "score": ".2.4.13..2.41.3.2..14.2.", "inset": {"light": [18, 2]}},
+        "face": {"strip": [2880, 11232, 224, 192], "frames": 12, "columns": 4, "dark": [544, 480], "light": [544, 544], "poses": [2, 3, 7], "play": [[0, 2100], [1, 90], [2, 120], [1, 90], [0, 1700], [3, 1100], [1, 100], [0, 2300], [1, 90], [2, 120], [1, 90]]}
+      },
+      "tools": {
+        "action": {"strip": [0, 10304, 448, 352], "frames": 8, "columns": 8, "dark": [0, 352], "light": [32, 384], "passes": [[150, 300], [150, 900]]}
+      },
+      "present": {
+        "action": {"strip": [1440, 10656, 320, 256], "frames": 8, "columns": 4, "dark": [256, 800], "light": [128, 800], "passes": [[150, 1000], [130, 2600]]}
+      },
+      "notes": {
+        "action": {"strip": [0, 6144, 544, 544], "frames": 8, "columns": 8, "dark": [64, 736], "light": [96, 832], "passes": [[170, 500], [150, 900]]}
+      },
+      "wait": {
+        "action": {"strip": [5568, 11712, 224, 160], "frames": 8, "columns": 8, "dark": [512, 1120], "light": [256, 1120], "passes": [[110, 600], [110, 200], [110, 2400]]}
+      },
+      "plan": {
+        "action": {"strip": [0, 8864, 352, 352], "frames": 8, "columns": 8, "dark": [160, 960], "light": [256, 1056], "passes": [[180, 700], [170, 1400]]}
+      },
+      "error": {
+        "action": {"strip": [4352, 7552, 480, 512], "frames": 8, "columns": 8, "dark": [96, 608], "light": [128, 608], "passes": [[150, 0], [150, 700]]}
+      },
+      "welcome": {
+        "action": {"strip": [0, 9536, 352, 384], "frames": 8, "columns": 8, "dark": [128, 608], "light": [160, 704], "passes": [[120, 0], [120, 1600]]}
+      }
     },
     "gpt": {
-      "left": {"strip": [0, 7136, 288, 224], "frames": 12, "columns": 12, "dark": [64, 800], "light": [32, 1024]},
-      "right": {"strip": [3840, 6592, 320, 224], "frames": 12, "columns": 6, "dark": [544, 1120], "light": [416, 1152]},
-      "face": {"strip": [3456, 7264, 256, 192], "frames": 12, "columns": 12, "dark": [544, 576], "light": [512, 544]}
+      "idle": {
+        "action": {"strip": [7232, 9152, 320, 320], "frames": 8, "columns": 3, "dark": [64, 1152], "light": [128, 1184], "passes": [[240, 3400]]}
+      },
+      "typing": {
+        "left": {"strip": [0, 8480, 416, 384], "frames": 7, "columns": 7, "dark": [32, 704], "light": [0, 992], "swing": true, "passes": [[100, 420], [85, 180]]},
+        "right": {"strip": [0, 8064, 416, 416], "frames": 7, "columns": 7, "dark": [480, 992], "light": [352, 1088], "swing": true, "passes": [[90, 160], [105, 620]], "inset": {"light": [2, 24]}},
+        "face": {"strip": [3776, 10976, 256, 192], "frames": 12, "columns": 12, "dark": [544, 576], "light": [512, 544], "poses": [1, 2, 4], "play": [[0, 2200], [1, 140], [2, 1400], [3, 1100], [2, 140], [1, 140], [0, 3000], [1, 100], [3, 140], [1, 100]]}
+      },
+      "tools": {
+        "action": {"strip": [4352, 7104, 480, 448], "frames": 8, "columns": 8, "dark": [32, 288], "light": [32, 352], "passes": [[140, 200], [140, 700]]}
+      },
+      "present": {
+        "action": {"strip": [4352, 8480, 448, 384], "frames": 8, "columns": 8, "dark": [32, 416], "light": [32, 384], "passes": [[140, 300], [130, 1400]]}
+      },
+      "notes": {
+        "action": {"strip": [4352, 9152, 352, 352], "frames": 8, "columns": 8, "dark": [192, 992], "light": [224, 1088], "passes": [[170, 500], [150, 900]]}
+      },
+      "wait": {
+        "action": {"strip": [3072, 7584, 384, 352], "frames": 12, "columns": 3, "dark": [0, 800], "light": [0, 992], "passes": [[130, 900], [130, 2200]]}
+      },
+      "plan": {
+        "action": {"strip": [0, 7104, 544, 480], "frames": 8, "columns": 8, "dark": [64, 768], "light": [160, 896], "passes": [[200, 1800], [180, 2800]]}
+      },
+      "error": {
+        "action": {"strip": [0, 9920, 384, 384], "frames": 8, "columns": 8, "dark": [256, 800], "light": [256, 928], "passes": [[160, 700], [150, 1300]]}
+      },
+      "welcome": {
+        "action": {"strip": [4352, 6144, 416, 480], "frames": 12, "columns": 6, "dark": [32, 544], "light": [0, 416], "passes": [[110, 300], [110, 1500]]}
+      }
     },
     "deepseek": {
-      "left": {"strip": [6912, 6848, 288, 192], "frames": 12, "columns": 4, "dark": [160, 1152], "light": [192, 1152]},
-      "right": {"strip": [3840, 6144, 352, 224], "frames": 12, "columns": 6, "dark": [480, 1184], "light": [512, 1184]},
-      "face": {"strip": [0, 6144, 320, 288], "frames": 12, "columns": 12, "dark": [416, 480], "light": [416, 480]}
+      "idle": {
+        "action": {"strip": [7040, 10112, 288, 288], "frames": 8, "columns": 4, "dark": [512, 736], "light": [544, 768], "passes": [[190, 3800]]}
+      },
+      "typing": {
+        "left": {"strip": [5568, 11456, 288, 256], "frames": 9, "columns": 9, "dark": [160, 1088], "light": [160, 1152], "score": "2.4.13..3.41.2.3..14.2.."},
+        "right": {"strip": [4352, 9504, 320, 288], "frames": 9, "columns": 9, "dark": [480, 1184], "light": [512, 1120], "score": ".1.3.24..4.13.2.4..31.3."},
+        "face": {"strip": [4352, 8864, 320, 288], "frames": 12, "columns": 12, "dark": [416, 480], "light": [416, 480], "poses": [3, 6, 8], "play": [[0, 1900], [1, 1500], [2, 130], [1, 900], [3, 700], [0, 2200], [2, 130]]}
+      },
+      "present": {
+        "action": {"strip": [6848, 6144, 320, 320], "frames": 12, "columns": 4, "dark": [128, 576], "light": [704, 608], "passes": [[130, 500], [120, 1300]]}
+      },
+      "notes": {
+        "action": {"strip": [3776, 10016, 384, 384], "frames": 8, "columns": 8, "dark": [224, 960], "light": [256, 992], "passes": [[170, 500], [150, 900]]}
+      },
+      "error": {
+        "action": {"strip": [1184, 11168, 256, 384], "frames": 6, "columns": 6, "dark": [384, 704], "light": [576, 768], "passes": [[130, 100], [110, 400]]}
+      }
     }
   },
   "expressions": {
-    "strip": [6144, 6144, 448, 192],
-    "columns": 4,
+    "strip": [3776, 10400, 448, 192],
+    "columns": 7,
     "order": ["gemini.idle", "gemini.present", "claude.idle", "claude.wait", "claude.present", "gpt.idle", "deepseek.idle"]
   },
   "busts": {
-    "strip": [6144, 6528, 320, 320]
+    "strip": [6912, 10688, 320, 320]
   },
   "pet": {
     "cell": [192, 208],

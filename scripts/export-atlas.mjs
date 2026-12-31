@@ -3,10 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import tracer from 'imagetracerjs'
+import { cast, cell, clipName, clips, keyframes, layout, portrait, timeline } from './atlas.mjs'
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
-const layout = JSON.parse(readFileSync('assets/atlas/layout.json'))
-const cast = JSON.parse(readFileSync('assets/atlas/cast.json'))
 const source = (id) => 'assets/atlas/' + id + '.webp'
 const rect = (left, top, width, height) => ({ left, top, width, height })
 const [pw, ph] = layout.portrait
@@ -117,24 +116,6 @@ async function companions() {
   }
 }
 
-// Typing is drawn in up to three independent patches. Claude-ojousama's hands share one.
-const parts = (id) => Object.keys(layout.typing[id])
-
-// Two passes at different speeds with a pause after each. The three loops have different lengths,
-// so hands and eyes never fall into step.
-function timeline(id, part) {
-  const { frames } = layout.typing[id][part]
-  const [first, rest, second, pause] = layout.typing.rhythm[part]
-  const steps = []
-  for (const [ms, hold] of [
-    [first, rest],
-    [second, pause],
-  ]) {
-    for (let i = 0; i < frames; i++) steps.push([i, ms + (i === frames - 1 ? hold : 0)])
-  }
-  return { steps, total: steps.reduce((sum, [, ms]) => sum + ms, 0) }
-}
-
 // Every conversation state, in rising priority, with the scene it shows.
 const states = {
   idle: 'idle',
@@ -153,22 +134,6 @@ const states = {
 // A character may draw fewer scenes and reuse her own for the rest.
 const sceneOf = (id, state) => cast[id].reuse?.[states[state]] ?? states[state]
 
-function portrait(id, scene) {
-  let n = cast[id].scenes.indexOf(scene)
-  if (n < 0) throw Error(`${id} has no ${scene} scene`)
-  for (const other of layout.characters) {
-    if (other === id) break
-    n += cast[other].scenes.length
-  }
-  return [(n % layout.columns) * pw, Math.floor(n / layout.columns) * ph]
-}
-
-function cell(id, part, i) {
-  const { strip, columns } = layout.typing[id][part]
-  const [x, y, w, h] = strip
-  return [x + (i % columns) * w, y + Math.floor(i / columns) * h, w, h]
-}
-
 function expression(key) {
   const [x, y, w, h] = layout.expressions.strip
   const { columns, order } = layout.expressions
@@ -176,47 +141,61 @@ function expression(key) {
   return [x + (n % columns) * w, y + Math.floor(n / columns) * h, w, h]
 }
 
-// Every step shows one drawn frame. Nothing is interpolated between them.
-function keyframes(id, part) {
-  const { steps, total } = timeline(id, part)
-  const times = new Map()
-  let at = 0
-  for (const [i, ms] of [...steps, [0, 0]]) {
-    times.set(i, [...(times.get(i) ?? []), +((at / total) * 100).toFixed(2) + '%'])
-    at += ms
-  }
-  const body = [...times].map(([i, list]) => {
-    const [x, y] = cell(id, part, i)
-    return `${list.join()}{background-position:calc(-${x}*var(--k)) calc(-${y}*var(--k))}`
-  })
-  return `@keyframes hajimi-${id}-${part}{${body.join('')}}`
-}
-
-// CSS variables for one character in one state: portrait, left hand (p), right hand (r), face (b), caption.
+// CSS variables for one character in one state: portrait, left hand or action (p), right hand (r), face (b), caption.
 function stateVars(id, state, mode) {
   const scene = sceneOf(id, state)
   const [bx, by] = portrait(id, scene)
   const patch = (p, [x, y], [w, h]) => `--${p}-x:${x};--${p}-y:${y};--${p}-w:${w};--${p}-h:${h};`
+  const set = layout.clips[id][scene] ?? {}
+  const origin = (p, [x, y]) => `--${p}-ax:${x};--${p}-ay:${y};`
+  // The window over a strip, the strip's place in the atlas, and how many frames it has each way.
+  const show = (p, part) => {
+    const { strip, frames, columns, [mode]: at } = set[part]
+    return (
+      patch(p, at, strip.slice(2)) +
+      origin(p, strip) +
+      `--${p}-cols:${columns};--${p}-rows:${Math.ceil(frames / columns)};` +
+      `--${p}-anim:${clipName({ id, scene, part })} ${timeline(set[part]).total}ms step-end infinite;`
+    )
+  }
   let vars = `--base-ax:${bx};--base-ay:${by};`
+  const main = set.action ? 'action' : 'left'
+  // The portrait fades out over its left 62 units, and a window that reaches in there fades with it.
+  const fade = 62 - set[main][mode][0]
+  vars +=
+    show('p', main) +
+    `--p-mask:${fade > 0 ? `linear-gradient(90deg,#0000,#000 calc(${fade}*var(--k)))` : 'none'};`
+  if (set.right) {
+    // Where the two hand patches meet, the right one is cropped so it cannot cover the left hand.
+    const [cropTop, cropLeft] = set.right.inset?.[mode] ?? [0, 0]
+    vars += `--r-display:block;--r-t:${cropTop};--r-l:${cropLeft};` + show('r', 'right')
+  } else {
+    vars += '--r-display:none;'
+  }
   const face = cast[id].expressions[scene]
-  if (state === 'typing') {
-    const clip = (p, part) =>
-      patch(p, layout.typing[id][part][mode], layout.typing[id][part].strip.slice(2)) +
-      `--${p}-anim:hajimi-${id}-${part} ${timeline(id, part).total}ms step-end infinite;`
-    vars += '--p-display:block;' + clip('p', 'left')
-    vars += layout.typing[id].right ? '--r-display:block;' + clip('r', 'right') : '--r-display:none;'
-    vars += '--b-vis:visible;--b-op:1;' + clip('b', 'face')
+  if (set.face) {
+    const { poses, play, strip, [mode]: at } = set.face
+    const length = play.reduce((sum, [, ms]) => sum + ms, 0)
+    vars += `--b-vis:visible;--c-display:block;${patch('b', at, strip.slice(2))}`
+    for (const [n, p] of ['b', 'c', 'd'].entries()) {
+      vars += origin(p, cell(set.face, poses[n]))
+      vars += `--${p}-anim:${clipName({ id, scene, part: 'face' })}-${n + 1} ${length}ms linear infinite;`
+    }
   } else if (face) {
     const [ax, ay, w, h] = expression(`${id}.${scene}`)
-    vars += `--p-display:none;--r-display:none;--b-vis:visible;--b-op:0;${patch('b', face[mode], [w, h])}--b-ax:${ax};--b-ay:${ay};`
-    vars += `--b-anim:hajimi-${face.motion} ${face.every} step-end infinite;`
+    vars += `--b-vis:visible;--c-display:none;${patch('b', face[mode], [w, h])}${origin('b', [ax, ay])}`
+    // One blink per loop of the action, in the rest at its end, so the two never overlap.
+    vars += `--b-anim:hajimi-${face.motion} ${timeline(set.action).total}ms step-end infinite;`
   } else {
-    vars += '--p-display:none;--r-display:none;--b-vis:hidden;--b-anim:none;'
+    vars += '--b-vis:hidden;--c-display:none;--b-anim:none;'
   }
   return vars + `--pill-msg:"${cast[id].lines[state]}";`
 }
 
-// Chat portraits share one row of the atlas, the only transparent part of it.
+// Chat portraits share one row of the atlas. The atlas has no alpha channel, because browsers then
+// keep it as YUV and need less than half the memory. The outlines are four tiny masks inside the CSS.
+const outline = (id) =>
+  `url(data:image/avif;base64,${readFileSync(`assets/atlas/bust-${id}.avif`).toString('base64')})`
 const bust = (id) => layout.busts.strip[0] + layout.characters.indexOf(id) * layout.busts.strip[2]
 
 function lookVars(id, mode) {
@@ -225,7 +204,7 @@ function lookVars(id, mode) {
   return (
     `--el-badge:"${badge}";--el-prefix:"${badge} · ";--el-accent:${c.accent};--el-border:${c.border};` +
     `--el-glow:${c.glow};--el-bg:${c.tint};--el-tile-bg:${c.tile};--bub-bg:${c.bubble};` +
-    `--av-x:${bust(id)};--spk-note:"${mark} ${name} · ${note}";--spk-think:"${mark} ${name} · ${think}";`
+    `--av-x:${bust(id)};--av-mask:${outline(id)};--spk-note:"${mark} ${name} · ${note}";--spk-think:"${mark} ${name} · ${think}";`
   )
 }
 
@@ -258,8 +237,8 @@ function theme(mode) {
   const path = 't3-code/hajimi-gemini-' + mode + '.json'
   const data = JSON.parse(readFileSync(path))
   const rules = [
-    ...layout.characters.flatMap((id) => parts(id).map((part) => keyframes(id, part))),
-    `[data-chat-column]{${sheetVars}--av-x:${bust(layout.characters[0])};}`,
+    ...clips.map(keyframes),
+    `[data-chat-column]{${sheetVars}--av-x:${bust(layout.characters[0])};--av-mask:${outline(layout.characters[0])};}`,
     ...layout.characters.slice(1).map((id) => `[data-chat-column]${t3Model(id)}{${lookVars(id, mode)}}`),
     ...Object.keys(states).flatMap((state) =>
       layout.characters.map(
@@ -276,7 +255,7 @@ function theme(mode) {
 
 // DeepSeek Harness runs plugin code, so its state arrives as two body attributes.
 function harness() {
-  const rules = layout.characters.flatMap((id) => parts(id).map((part) => keyframes(id, part)))
+  const rules = clips.map(keyframes)
   rules.push(`body{${sheetVars}}`)
   for (const mode of modes) {
     const body = mode === 'dark' ? 'body[data-ds-dark-theme]' : 'body:not([data-ds-dark-theme])'
@@ -297,12 +276,30 @@ function harness() {
   )
 }
 
-async function wallpaper(mode, state, scene, delays) {
-  // The animated wallpaper is a short loop at a steady pace: hands offset by five frames, one glance.
-  const motion = scene === 'typing' ? Array.from({ length: 24 }, (_, i) => i) : null
-  const delay = motion ? motion.map(() => 100) : delays
-  const frames = delay.length
-  const width = motion ? 2240 : 3200
+// Antigravity shows ready-made pictures, so each scene becomes a short film: [ms, frame per part].
+const films = {
+  typing() {
+    // Three 80 ms ticks per keystroke: finger up, key down, release. She blinks halfway through.
+    const hand = (score) =>
+      [...score].flatMap((note) => (note === '.' ? [0, 0, 0] : [note * 2 - 1, note * 2, 0]))
+    const left = hand('13.241.32.')
+    const right = hand('.241.3124.')
+    return left.map((frame, i) => [
+      80,
+      { left: frame, right: right[i], face: Math.min(11, Math.max(0, i - 14)) },
+    ])
+  },
+  tools: () => [[1400, 0], ...[1, 2, 3, 4, 5, 6, 7].map((i) => [130, i])].map(film),
+  idle: () => [
+    ...[[2600, 0], ...[1, 2, 3, 4, 5, 6, 7].map((i) => [170, i]), [1500, 0]].map(film),
+    [140, { action: 0, blink: 0 }],
+  ],
+}
+const film = ([ms, action]) => [ms, { action }]
+
+async function wallpaper(mode, state, scene, still) {
+  const shots = still ? [[0, {}]] : films[scene]()
+  const width = scene === 'typing' ? 2240 : 3200
   const height = (width * 5) / 8
   const raw = { width, height, channels: 3 }
   const color = mode === 'dark' ? '#0E1020' : '#F1F5FC'
@@ -319,31 +316,19 @@ async function wallpaper(mode, state, scene, delays) {
     .raw()
     .toBuffer()
   const images = []
-  for (let i = 0; i < frames; i++) {
+  for (const [, show] of shots) {
     const layers = []
-    if (motion) {
-      const now = { left: i % 12, right: (i + 5) % 12, face: Math.max(0, i - 12) }
-      for (const part of parts('gemini')) {
-        const [left, top] = layout.typing.gemini[part][mode]
-        const input = await sharp(source(mode))
-          .extract(rect(...cell('gemini', part, now[part])))
-          .png()
-          .toBuffer()
-        layers.push({ left, top, input })
-      }
-    } else if (i === 1) {
-      const [left, top] = cast.gemini.expressions.idle[mode]
-      const input = await sharp(source(mode))
-        .extract(rect(...expression('gemini.idle')))
-        .png()
-        .toBuffer()
-      layers.push({ left, top, input })
+    for (const [part, i] of Object.entries(show)) {
+      const clip = layout.clips.gemini[scene][part]
+      const [left, top] = (clip ?? cast.gemini.expressions[scene])[mode]
+      const from = clip ? cell(clip, i) : expression('gemini.' + scene)
+      layers.push({ left, top, input: await sharp(source(mode)).extract(rect(...from)).png().toBuffer() })
     }
-    const portrait = await sharp(base, { raw: { width: pw, height: ph, channels: 3 } })
+    const picture = await sharp(base, { raw: { width: pw, height: ph, channels: 3 } })
       .composite(layers)
       .png()
       .toBuffer()
-    const input = await sharp(portrait)
+    const input = await sharp(picture)
       .resize(portraitWidth, portraitHeight)
       .composite([{ input: fade }])
       .png()
@@ -355,11 +340,11 @@ async function wallpaper(mode, state, scene, delays) {
       .toBuffer()
     images.push(frame)
   }
-  await sharp(Buffer.concat(images), { raw: { ...raw, height: height * frames, pageHeight: height } })
+  await sharp(Buffer.concat(images), { raw: { ...raw, height: height * shots.length, pageHeight: height } })
     .webp({
       quality: 88,
       loop: 0,
-      delay,
+      delay: shots.map(([ms]) => ms),
       effort: 4,
     })
     .toFile('assets/states/chat-' + state + '-' + mode + '.webp')
@@ -369,9 +354,10 @@ async function portraits(mode) {
   theme(mode)
   await Promise.all([
     wallpaper(mode, 'typing', 'typing'),
-    wallpaper(mode, 'focused', 'tools', [0]),
-    wallpaper(mode, 'idle', 'idle', [3960, 140]),
-    wallpaper(mode, 'idle-static', 'idle', [0]),
+    wallpaper(mode, 'focused', 'tools'),
+    wallpaper(mode, 'focused-static', 'tools', true),
+    wallpaper(mode, 'idle', 'idle'),
+    wallpaper(mode, 'idle-static', 'idle', true),
   ])
 }
 

@@ -13,7 +13,7 @@ usage() {
 Usage: sh t3-code/install.sh [options]
 
 Install the shared portrait atlas and both four-character themes for T3 Code.
-Only live work plays the typing animation. Idle portraits blink occasionally.
+Every scene plays its own action. Reduced motion shows the still portraits.
 
 Options:
   --dark          Install both themes and activate Dark mode (default)

@@ -15,19 +15,25 @@
 Everything uses each client's official theme, plugin or pet interface. No client files are modified.
 
 <p align="center">
-  <img src="./docs/typing.webp" alt="Typing animation of all four characters" width="100%">
+  <img src="./docs/typing.webp" alt="All four characters at work: keyboard, typewriter, zither strings and a water-glass keyboard" width="100%">
 </p>
+
+<p align="center">
+  <img src="./docs/actions.webp" alt="Actions of single scenes: cat-shaped steam, turning crystal, raised teacup, swinging lantern, poking the cloud, catching the cloud, palace lighting up, whale leaping in a globe" width="100%">
+</p>
+
+Every scene has an action of its own. Keys really go down while she types.
 
 ## Multi-agent support
 
 | Model | Character | While writing code |
 |---|---|---|
-| Gemini and anything else | **Gemini-chan** | Prism keyboard, light finger strokes, glances down and smiles |
+| Gemini and anything else | **Gemini-chan** | Prism keyboard, keys sinking and glowing, glances down and smiles |
 | Claude, Opus, Sonnet, Haiku, Fable | **Claude-ojousama** | Vintage typewriter, cool and focused |
-| GPT, Codex, Astra, Sol, Terra, Luna | **White-Dragon GPT-chan** | Two rows of floating crystal keys |
+| GPT, Codex, Astra, Sol, Terra, Luna | **White-Dragon GPT-chan** | A zither of light, both hands sweeping across the strings |
 | DeepSeek | **DeepSeek-chan** | Water-glass keyboard, puffed cheeks |
 
-| Client | Characters | Follows the model | Portrait and typing animation | Chat portraits and bubbles | Dark and light | Install |
+| Client | Characters | Follows the model | Portrait and scene actions | Chat portraits and bubbles | Dark and light | Install |
 |---|---|---|---|---|---|---|
 | **T3 Code** | 4 | ✓ | ✓ | ✓ | ✓ | `sh t3-code/install.sh` |
 | **DeepSeek Harness** | 4 | ✓ | ✓ | ✓ | ✓ | `sh deepseek-harness/install.sh` |
@@ -68,7 +74,7 @@ All clients read the same [cast table](./assets/atlas/cast.json) and [shared atl
   - **Bashful Claude refusal (respectful & non-blocking)**: When switching to a Claude model, Gemini-chan shifts to a shy, bashful expression and hides by the window (`"Uhh… picking Claude makes me shy… I respect your choice though, I'll wait by the window >_<"`). **Never blocks chat or tool execution**, and perks right back up when returning to Gemini/element models.
 - **Official `hooks.json` Live Reactions (Zero Permanent Sidebar, Zero Client Patching)**
   - **Contextual speech bubbles**: Reacts to edited/read filenames, test runs and green passes, `git push`, web search, subagent launches, multi-turn debugging, and comeback victories after repeated errors.
-  - **Character animation** uses the same typing animation, idle blink and tools portrait as T3. The 2240×1400 typing wallpaper is a loop of 24 frames at 0.1 s each. Time-specific scenes and reactions remain exclusive to Antigravity.
+  - **Character animation** shares the typing, idle and tools actions with T3. The 2240×1400 typing wallpaper loops every 2.4 s, with one frame each for finger up, key down and release. Time-specific scenes and reactions remain exclusive to Antigravity.
   - **Motion** defaults to smart with a static composer and animated WebP. Discrete adds walking and caption changes. Off selects static illustrations.
   - **Soft wind-chime audio & long-task notifications**: 5 gentle music-box / wind-chime `.wav` cues that follow macOS system volume and Do Not Disturb; long tasks (default >= 45s, 60s cooldown) chime softly and send a macOS notification.
   - **Bond leveling & `/hajimi` skill**: Supports head-pats, fish-treat feeding, 4 dialogue personalities (`sweet` / `tsundere` / `architect` / `zen`), gentle Pomodoro break reminders, scene previews, and an optional lightweight companion persona (default `off`, zero context pollution).
@@ -107,11 +113,12 @@ Each native T3 theme uses CSS and one shared atlas for its appearance.
 - **Paired Dark & Light Native Themes (`61` WCAG-verified color roles)**
   - **Dark**: `hajimi-gemini-dark` (*哈基米猫娘 · 星夜*)
   - **Light**: `hajimi-gemini-light` (*哈基米猫娘 · 晴空*)
-- **Four characters and 32 portraits** at 1024×1536 each. Gemini-chan, Claude-ojousama and GPT-chan have nine scenes, DeepSeek-chan has five and reuses them for the remaining states. Each 8192×7552 atlas takes about 236 MiB when decoded to RGBA.
+- **Four characters and 32 portraits** at 1024×1536 each. Gemini-chan, Claude-ojousama and GPT-chan have nine scenes, DeepSeek-chan has five and reuses them for the remaining states. Each 8192×11872 atlas has no alpha channel, so browsers can decode it as YUV in about 139 MiB.
   - The portrait sits behind the conversation. At window widths up to 1120px the status pill hides and the portrait is dimmed as a whole.
   - When the chat area is 1800px wide or less, text overlaps the portrait, so full replies get a bubble. Wider windows stay unboxed.
-  - The model picker selects Gemini with a prism keyboard, Claude with a vintage typewriter, GPT with two rows of crystal keys, or DeepSeek with a water-glass keyboard.
-  - The typing animation plays only during active work. Wrists stay almost still while single fingers take turns on the keys with a short pause now and then, and the eyes drop to the keyboard, blink and look up. Each character has 21 to 36 hand-drawn style frames per appearance. Left hand, right hand and face loop separately at different lengths. Idle portraits blink occasionally. Reduced motion disables both layers.
+  - The model picker selects Gemini with a prism keyboard, Claude with a vintage typewriter, GPT with a zither of light, or DeepSeek with a water-glass keyboard.
+  - **Typing**: both hands take turns from one fingering. Every finger has a lifted and a pressed frame, and its key sinks and lights up with it. GPT-chan does not type, her hands sweep left and right across zither strings. The eyes drop to the keys, blink and look up.
+  - **Every other scene has its own action**: 28 clips of 5 to 12 frames, drawn separately for dark and light. Each action is followed by a rest, and blinks fall into that rest. Reduced motion shows the still portrait.
   - Presentation requires a streaming final row and a running turn, with no working row or open terminal.
 - **Zero-Intrusion Periodic Table Model Picker Skin & Automatic Element Spectrum (Pure CSS)**
   - **Element & Character Tile Model Button**: Automatically detects the active model via `[data-chat-provider-model-picker="true"][aria-label]` and stamps a miniature Periodic Table or character emblem (`1 H`, `2 He`, `6 C`, `10 Ne`, `18 Ar`, `32 Ge`, `☀ Claude`, `✦ GPT`, `✦ DS`) onto the composer model trigger.
@@ -122,15 +129,15 @@ Each native T3 theme uses CSS and one shared atlas for its appearance.
 
 | # | T3 Code Live State | Gemini-chan (Observatory) | Claude-ojousama (Classical Library) | GPT-chan (White Dragon · Cloud Pavilion) | DeepSeek-chan (Marine Observatory) |
 |---|---|---|---|---|---|
-| 1 | Idle in active chat | Warm starlight teacup | Gilt porcelain afternoon tea & open tome | Translucent floral teacup & sleeping cloud spirit | Warm sea-blue tea, tail swaying |
-| 2 | AI working / coding | Light finger strokes on a prism keyboard, looking down, blinking, smiling up | Both hands take turns at the typewriter, keys sinking and springing back | Touching crystal keys like a pianist, each lighting up on contact | Pursed lips over a water-glass keyboard, then looking up with a laugh |
-| 3 | Terminal / tool use | Swiping midair holographic waveforms | Golden brass astrolabe + open tome | Emerald 6-petal orbital crystal matrix | Same as typing |
-| 4 | Streaming reply | Presenting glowing crystal tablet | Presenting wax-sealed sunburst scroll | Presenting spinning emerald rosette & cloud spirit | Holding up a sphere of water-light with a tiny whale |
-| 5 | User typing / voice | Leaning in with stylus & crystal notebook | Listening with gold feather quill & leather journal | Leaning in tracing luminous frost-crystal scroll | Wide-eyed, writing the logbook with a crystal pen |
-| 6 | Focused empty / wait | Cheek-cupping `:3` expectant catgirl smile | Slightly tsundere side-glance over closed tome | Chin-rest smile poking the cute blue cloud spirit | Same as idle |
-| 7 | Approval / plan / ask | Gold glasses + starry architectural blueprint | Gold reading glasses drafting classical blueprint | Weaving floating 3D crystal pavilion architecture | Star-chart logbook open for your approval |
-| 8 | Error / alert | Folded ears + amber warning orb | Holding glowing ruby-amber lantern over sparks | Containing fractured crystal in silver barrier | Hugging a cracked amber sonar buoy |
-| 9 | New thread / drop / queue | Waving + hugging star plushie | Graceful greeting wave + floating autumn petals | Warm open-palm welcome with cloud spirit | Sphere of water-light for a new voyage |
+| 1 | Idle in active chat | Tea steam gathers into a cat's head, winks and drifts apart | Raises her gilt teacup and lowers it again | Dot, the cloud spirit, naps and blows a bubble, then peeks when it pops | Tea steam turns into a little whale |
+| 2 | AI working / coding | Types on a prism keyboard, keys sinking and glowing, looks down, blinks, smiles up | Both hands take turns at the typewriter, keys sinking and springing back | Both hands sweep across glowing zither strings | Pursed lips over a water-glass keyboard, then looking up with a laugh |
+| 3 | Terminal / tool use | Taps a hologram and a ring of light spreads | Spins the rings of a brass astrolabe | A six-petal orbital matrix turns and opens above her palm | Same as typing |
+| 4 | Streaming reply | A crystal turns full circle above her palm | Presents a scroll, ribbon fluttering, seal glinting | Dot flies a lap around the spinning rosette | A tiny whale leaps inside a sphere of water-light |
+| 5 | User typing / voice | Her stylus leaves a line of glowing script | Her gold quill leaves a line of ink | Her fingertips draw light on a scroll of water | Joins stars into a constellation with a crystal pen |
+| 6 | Focused empty / wait | Cheeks in hands, tail swaying | Drums her fingers on a closed tome | Pokes Dot, who squashes and giggles | Same as idle |
+| 7 | Approval / plan / ask | Two plan cards get golden check marks one after the other | Draws a golden line across a blueprint | A palace of light wakes window by window | Same as writing |
+| 8 | Error / alert | The warning orb flares between her hands | Her raised lantern swings | A fractured crystal closes and splits again | The alarm lamp flashes on the buoy in her arms |
+| 9 | New thread / drop / queue | Waves, hugging a star plushie | Waves among floating autumn leaves | Dot drops onto her palm and bounces back up | Same as presenting |
 
 ### Install for T3 Code
 
@@ -157,7 +164,7 @@ t3 theme set t3-code  # revert to default
 
 ### Maintaining the shared atlas
 
-The [cast table](./assets/atlas/cast.json) holds the models, colours, captions and scenes of every character. The [layout](./assets/atlas/layout.json) holds the coordinates of portraits, keyframes and transparent companions. The T3 and DeepSeek Harness styles are generated from both files and use the dark and light portrait sheets directly. Codex installs the corresponding transparent character sheets. Antigravity wallpapers and composer sprites and Claude SVG paths are exported from these masters. Every keyframe coordinate is a multiple of 32, which keeps frame changes free of sub-pixel shake. Node.js is only needed when changing artwork, captions or timing.
+The [cast table](./assets/atlas/cast.json) holds the models, colours, captions and scenes of every character. The [layout](./assets/atlas/layout.json) holds the coordinates of portraits, keyframes and transparent companions. The T3 and DeepSeek Harness styles are generated from both files and use the dark and light portrait sheets directly. Codex installs the corresponding transparent character sheets. Antigravity wallpapers and composer sprites and Claude SVG paths are exported from these masters. Every keyframe coordinate is a multiple of 32, which keeps frame changes free of sub-pixel shake. The atlas has to stay opaque: with an alpha channel browsers need more than twice the memory for it. The outlines of the chat portraits are therefore four small masks (`bust-*.avif`) inside the CSS. Animations may only change `transform` and `opacity`, which run on the compositor. Any other property wakes the main thread at the full refresh rate and makes T3 Code lag, so the tests reject it. Node.js is only needed when changing artwork, captions or timing.
 
 ```bash
 npm --prefix scripts ci
@@ -173,7 +180,7 @@ Built on the official plugin interface. No client files are modified. Tested wit
 
 - **Four characters follow the session's model.** DeepSeek models bring DeepSeek-chan, who also covers models the table does not know.
 - **Chat portraits and bubbles**: every reply and the running indicator show a frameless bust, a name and a bubble.
-- **Typing animation**: the same keyframes as T3 play while the agent runs. Finished, error, writing and idle have their own pictures.
+- **Character animation**: the same keyframes as T3. Running, finished, error, writing and idle each have an action.
 - **Settings page**: keep one character on stage or hide the portrait under **Settings → 哈基米主题**.
 - With reduced motion enabled, only the still portrait is shown.
 

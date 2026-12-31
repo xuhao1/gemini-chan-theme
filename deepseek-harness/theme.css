@@ -22,13 +22,16 @@
   pointer-events: none;
   container-type: size;
 }
+/* 1/32px steps keep every frame of the atlas on whole pixels. */
 .hajimi-portrait,
-.hajimi-left,
-.hajimi-right,
+.hajimi-window,
 .hajimi-face {
-  /* 1/32px steps keep every frame of the atlas on whole pixels. */
   --k: round(down, min(1px, 56cqw / 1024, 100cqh / 1536), 0.03125px);
   position: absolute;
+}
+.hajimi-portrait,
+.hajimi-window::before,
+.hajimi-face {
   background: var(--hajimi-atlas) no-repeat;
   background-size: calc(var(--atlas-w) * var(--k)) calc(var(--atlas-h) * var(--k));
 }
@@ -41,35 +44,68 @@
   mask-image: linear-gradient(90deg, transparent, #000 6%), linear-gradient(180deg, transparent, #000 5%);
   mask-composite: intersect;
 }
+/* One frame shows through a window while the whole strip behind it moves by transform.
+   Transform and opacity run on the compositor and leave the app's main thread alone. */
+.hajimi-window {
+  overflow: clip;
+}
+.hajimi-window::before {
+  content: '';
+  position: absolute;
+}
 .hajimi-left {
-  display: var(--p-display, none);
   right: calc((1024 - var(--p-x) - var(--p-w)) * var(--k));
   bottom: calc((1536 - var(--p-y) - var(--p-h)) * var(--k));
   width: calc(var(--p-w) * var(--k));
   height: calc(var(--p-h) * var(--k));
-  clip-path: inset(calc(2 * var(--k)));
-  mask-image: linear-gradient(90deg, transparent, #000 calc(max(0, 62 - var(--p-x)) * var(--k)));
+  mask-image: var(--p-mask, none);
+}
+.hajimi-left::before {
+  left: 0;
+  top: 0;
+  width: calc(var(--p-w) * var(--p-cols) * var(--k));
+  height: calc(var(--p-h) * var(--p-rows) * var(--k));
+  background-position: calc(var(--p-ax) * -1 * var(--k)) calc(var(--p-ay) * -1 * var(--k));
   animation: var(--p-anim, none);
 }
+/* The right window can be cropped where it meets the left one. */
 .hajimi-right {
   display: var(--r-display, none);
   right: calc((1024 - var(--r-x) - var(--r-w)) * var(--k));
   bottom: calc((1536 - var(--r-y) - var(--r-h)) * var(--k));
-  width: calc(var(--r-w) * var(--k));
-  height: calc(var(--r-h) * var(--k));
-  clip-path: inset(calc(2 * var(--k)));
+  width: calc((var(--r-w) - var(--r-l)) * var(--k));
+  height: calc((var(--r-h) - var(--r-t)) * var(--k));
+}
+.hajimi-right::before {
+  left: calc(var(--r-l) * -1 * var(--k));
+  top: calc(var(--r-t) * -1 * var(--k));
+  width: calc(var(--r-w) * var(--r-cols) * var(--k));
+  height: calc(var(--r-h) * var(--r-rows) * var(--k));
+  background-position: calc(var(--r-ax) * -1 * var(--k)) calc(var(--r-ay) * -1 * var(--k));
   animation: var(--r-anim, none);
 }
+/* Three expressions while coding, one closed-eye patch otherwise. */
 .hajimi-face {
-  visibility: var(--b-vis, hidden);
   right: calc((1024 - var(--b-x, 0) - var(--b-w, 0)) * var(--k));
   bottom: calc((1536 - var(--b-y, 0) - var(--b-h, 0)) * var(--k));
   width: calc(var(--b-w, 0) * var(--k));
   height: calc(var(--b-h, 0) * var(--k));
-  clip-path: inset(calc(2 * var(--k)));
+  opacity: 0;
+}
+.hajimi-face-1 {
+  visibility: var(--b-vis, hidden);
   background-position: calc(var(--b-ax, 0) * -1 * var(--k)) calc(var(--b-ay, 0) * -1 * var(--k));
-  opacity: var(--b-op, 0);
   animation: var(--b-anim, none);
+}
+.hajimi-face-2 {
+  display: var(--c-display, none);
+  background-position: calc(var(--c-ax, 0) * -1 * var(--k)) calc(var(--c-ay, 0) * -1 * var(--k));
+  animation: var(--c-anim, none);
+}
+.hajimi-face-3 {
+  display: var(--c-display, none);
+  background-position: calc(var(--d-ax, 0) * -1 * var(--k)) calc(var(--d-ay, 0) * -1 * var(--k));
+  animation: var(--d-anim, none);
 }
 .hajimi-pill {
   position: absolute;
@@ -108,8 +144,7 @@ body[data-hajimi-hidden] .hajimi-stage {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hajimi-left,
-  .hajimi-right,
+  .hajimi-window,
   .hajimi-face { display: none; }
 }
 
@@ -148,7 +183,7 @@ body[data-hajimi-hidden] .hajimi-stage {
   background: var(--hajimi-atlas) no-repeat;
   background-size: calc(var(--atlas-w) / 320 * var(--av)) calc(var(--atlas-h) / 320 * var(--av));
   background-position: calc(var(--av-x) / -320 * var(--av)) calc(var(--av-y) / -320 * var(--av));
-  filter: drop-shadow(0 1px 3px rgb(4 6 18 / 0.3));
+  mask: var(--av-mask) 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
 [data-chat-flow-kind='assistant-step'][data-chat-group-part='response']:not([data-chat-empty], [hidden]) > [data-slot] > *,
