@@ -184,6 +184,14 @@ Built on the official plugin interface. No client files are modified. Tested wit
 - **Settings page**: keep one character on stage or hide the portrait under **Settings → 哈基米主题**.
 - With reduced motion enabled, only the still portrait is shown.
 
+One command, without cloning (a download of about 50 MB):
+
+```bash
+dsh plugin --profile web add github:xuhao1/gemini-chan-theme
+```
+
+From a clone, or for the Mac app:
+
 ```bash
 # Install into the desktop profile used by the Mac app
 sh deepseek-harness/install.sh

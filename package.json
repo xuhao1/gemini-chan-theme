@@ -1,0 +1,37 @@
+{
+  "name": "dsh-hajimi-theme",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Hajimi AI-chan theme for DeepSeek Harness: four characters, chat portraits, speech bubbles and redrawn keyframe animation",
+  "keywords": ["dsh-plugin", "deepseek-harness", "theme"],
+  "repository": "github:xuhao1/gemini-chan-theme",
+  "license": "SEE LICENSE IN CREDITS.md",
+  "main": "./deepseek-harness/index.mjs",
+  "exports": {
+    ".": "./deepseek-harness/index.mjs",
+    "./client": "./deepseek-harness/client.js",
+    "./cordis.patch.yml": "./deepseek-harness/cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "deepseek-harness",
+    "assets/atlas/cast.json",
+    "assets/atlas/dark.webp",
+    "assets/atlas/light.webp",
+    "CREDITS.md"
+  ],
+  "engines": { "node": ">=22" },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./deepseek-harness/cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

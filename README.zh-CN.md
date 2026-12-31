@@ -184,6 +184,14 @@ npm --prefix scripts test
 - **设置页**：在 **Settings → 哈基米主题** 固定某位角色，或关闭立绘。
 - 系统开启减少动态效果时只显示静态立绘。
 
+不用克隆仓库，一条命令就能装（约 50 MB 下载）：
+
+```bash
+dsh plugin --profile web add github:xuhao1/gemini-chan-theme
+```
+
+已经克隆了仓库，或者用的是 Mac 应用：
+
 ```bash
 # 安装到 Mac 应用使用的 desktop 配置
 sh deepseek-harness/install.sh

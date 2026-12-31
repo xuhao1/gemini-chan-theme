@@ -255,6 +255,21 @@ try {
   assert.deepEqual(await (await get('cast.json')).json(), cast)
   for (const path of ['index.mjs', '..%2Fpackage.json', 'constructor', ''])
     assert.equal((await get(path)).status, 404)
+  // Plugin markets install the repository root, install.sh links the folder. Both have to stay the same plugin,
+  // and the package has to carry the artwork that lives outside the folder.
+  const root = json('package.json')
+  const linked = json('deepseek-harness/package.json')
+  for (const key of ['name', 'version', 'type', 'description', 'keywords', 'engines'])
+    assert.deepEqual(root[key], linked[key], `package.json: ${key} differs from deepseek-harness/package.json`)
+  assert.deepEqual(root.dsh.client, linked.dsh.client)
+  assert.equal(linked.private, true, 'the folder alone lacks the artwork and must not be published')
+  const [{ files }] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'utf8' }))
+  const packed = new Set(files.map(({ path }) => './' + path))
+  for (const path of [root.main, root.dsh.bundle.patch, ...Object.values(root.exports)])
+    assert(packed.has(path), `${path} is missing from the package`)
+  for (const file of ['assets/atlas/dark.webp', 'assets/atlas/light.webp', 'assets/atlas/cast.json', 'CREDITS.md'])
+    assert(packed.has('./' + file), `${file} is missing from the package`)
+  for (const image of json('screenshots.json')) assert(tracked.has(image), `${image} is not in the repository`)
   for (const id of layout.characters) {
     for (const state of Object.keys(cast[id].lines)) {
       const rule = `[data-hajimi="${id}"][data-hajimi-state="${state}"]`
