@@ -2,7 +2,8 @@ import { atom, read, update } from 'claude-code'
 import type { Register, ThemeSetArgs } from 'claude-code'
 import type { CharacterId, CompanionMood, CompanionState } from '../types'
 
-import { backdropFor } from './backdrops.js'
+import { backdropFor, figureFile } from './backdrops.js'
+import type { Pose } from './backdrops.js'
 import { PALETTES } from './palettes.js'
 import { SOUNDS } from './sounds.js'
 import { STYLES } from './styles.js'
@@ -24,6 +25,21 @@ const companionAtom = atom(
   { plugin: 'hajimi-ai-theme', key: 'companion' } as const,
   INITIAL_STATE,
 )
+
+// Apart from the companion's state, so that the scene is drawn again only when the pose changes.
+const poseAtom = atom({ plugin: 'hajimi-ai-theme', key: 'pose' } as const, 'idle' as Pose)
+
+// The plugin's own art, read once per character and pose.
+const files = new Map<string, Promise<string>>()
+function load(path: string, read: () => Promise<string>): Promise<string> {
+  let file = files.get(path)
+  if (!file) {
+    file = read()
+    file.catch(() => files.delete(path))
+    files.set(path, file)
+  }
+  return file
+}
 
 const MOOD_LINES: Record<CharacterId, Record<CompanionMood, string>> = {
   claude: {
@@ -72,7 +88,8 @@ function buildLook(character: CharacterId, soundEnabled: boolean): ThemeSetArgs 
     colors: bundle.colors,
     backdrop: {
       scene: `hajimi-${character}`,
-      glass: { blur: 14, opacity: 0.78 },
+      // The panels cover the whole backdrop, so blur or a dense veil would hide the character.
+      glass: { blur: 0, opacity: 0.18 },
     },
     style: STYLES[character],
   }
@@ -131,6 +148,7 @@ export const register: Register = on => {
       bandHidden,
       statusText: MOOD_LINES[character].welcome,
     }))
+    await update($, poseAtom, (): Pose => 'idle')
 
     await applyLook($, character, soundEnabled)
     return next(e)
@@ -142,6 +160,12 @@ export const register: Register = on => {
       mood: 'listening',
       statusText: MOOD_LINES[prev.character].listening,
     })).catch(() => {})
+    return next(e)
+  })
+
+  // A subagent's turns say nothing about the conversation on screen.
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) await update($, poseAtom, (): Pose => 'typing').catch(() => {})
     return next(e)
   })
 
@@ -158,12 +182,15 @@ export const register: Register = on => {
   })
 
   on('turn.complete', async ($, e, next) => {
+    if (e.agentId !== undefined) return next(e)
+    const mood: CompanionMood = e.reason === 'answer' ? 'done' : e.reason === 'aborted' ? 'idle' : 'error'
     await update($, companionAtom, (prev): CompanionState => ({
       ...prev,
-      mood: 'done',
+      mood,
       turns: prev.turns + 1,
-      statusText: MOOD_LINES[prev.character].done,
-    }))
+      statusText: MOOD_LINES[prev.character][mood],
+    })).catch(() => {})
+    await update($, poseAtom, (): Pose => 'idle').catch(() => {})
     return next(e)
   })
 
@@ -228,8 +255,11 @@ export const register: Register = on => {
     if (e.surface !== 'desktop' && e.surface !== 'mobile') {
       return next(e)
     }
-    const state = await read($, companionAtom)
-    const scene = backdropFor(state.character, state.mood === 'working')
+    // The scene is named after its character, so this draws again for a new character or pose only.
+    const character = e.props.scene.replace('hajimi-', '')
+    if (!isCharacterId(character)) return next(e)
+    const file = figureFile(character, await read($, poseAtom))
+    const scene = backdropFor(character, await load(file, () => $.fs.read(`${$.plugin.root}/${file}`)))
     const { Svg } = $.ui.resolve(e)
     return <Svg source={scene.source} alt={scene.alt} isInteractive />
   })
@@ -276,7 +306,14 @@ export const register: Register = on => {
   on('ui.render', { component: 'Pane', requestId: PANE_ID }, async ($, e) => {
     const state = await read($, companionAtom)
     const bundle = PALETTES[state.character]
-    const { Box, Text, Button } = $.ui.resolve(e)
+    const { Box, Text, Button, Image } = $.ui.resolve(e)
+    // The desktop app shows pictures in a panel, so the original portrait goes here. 560 x 840 pixels.
+    const file = `art/${state.character}.png`
+    const png =
+      e.surface === 'desktop'
+        ? await load(file, async () => (await $.fs.read(`${$.plugin.root}/${file}`, { as: 'bytes' })).base64).catch(() => '')
+        : ''
+    const columns = Math.max(16, Math.min(56, e.props.bodyColumns - 2))
 
     const switchTo = (target: CharacterId) => async () => {
       await $.store.set('character', target)
@@ -291,6 +328,7 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column" gap={1} padding={1}>
+        {png ? <Image source={{ png }} columns={columns} rows={Math.round(columns * 0.68)} alt={bundle.cnName} /> : null}
         <Text bold>
           {bundle.badge} Hajimi AI-Chan · {bundle.cnName}
         </Text>

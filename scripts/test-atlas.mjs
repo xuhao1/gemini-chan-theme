@@ -255,6 +255,19 @@ try {
   assert.deepEqual(await (await get('cast.json')).json(), cast)
   for (const path of ['index.mjs', '..%2Fpackage.json', 'constructor', ''])
     assert.equal((await get(path)).status, 404)
+  // Claude: both poses of everyone, within what the app draws. It refuses pictures and references, writes
+  // <path/> out as <path></path>, and leaves a scene blank past 131,072 characters. The room adds about 4,000.
+  for (const id of layout.characters) {
+    for (const pose of ['idle', 'typing']) {
+      const svg = readFileSync(`claude-desktop/art/${id}-${pose}.svg`, 'utf8')
+      const paths = svg.split('<path').length - 1
+      assert(paths > 500 && svg.length + 7 * paths < 107_000, `${id} ${pose}: ${paths} paths, ${svg.length} characters`)
+      assert.doesNotMatch(svg, /<image|<style|<animate|data:|href|url\((?!#)|[\\\0-\x08]|<!/)
+    }
+    const { width, height, format } = await sharp(`claude-desktop/art/${id}.png`).metadata()
+    assert.deepEqual([width, height, format], [560, 840, 'png'])
+    assert(statSync(`claude-desktop/art/${id}.png`).size < 1_500_000) // a panel holds 2 MiB of pictures
+  }
   // Plugin markets install the repository root, install.sh links the folder. Both have to stay the same plugin,
   // and the package has to carry the artwork that lives outside the folder.
   const root = json('package.json')

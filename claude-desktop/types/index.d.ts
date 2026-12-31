@@ -17,6 +17,7 @@ declare module 'claude-code' {
   interface PluginState {
     'hajimi-ai-theme': {
       companion: CompanionState
+      pose: 'idle' | 'typing'
     }
   }
 }

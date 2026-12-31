@@ -39,7 +39,7 @@
 | **DeepSeek Harness** | 4 位 | ✓ | ✓ | ✓ | ✓ | `sh deepseek-harness/install.sh` |
 | **Antigravity** | 哈基米猫娘 | 换元素配色 | ✓ | 状态气泡 | ✓ | [克隆到插件目录](#antigravity-安装与启用) |
 | **Codex Desktop** | 4 位桌宠 | 手动选择 | 11 种桌宠动作 | — | ✓ | `sh codex-desktop/install.sh` |
-| **Claude Desktop / Code** | 4 位 | `/hajimi` 切换 | 矢量背景 | 状态条 | ✓ | `sh claude-desktop/install.sh` |
+| **Claude Desktop / Code** | 4 位 | `/hajimi` 切换 | 矢量立绘，待机和工作两种姿势 | 状态条 | ✓ | `sh claude-desktop/install.sh` |
 
 所有客户端读取同一份[角色表](./assets/atlas/cast.json)和[共享图集](./assets/atlas/layout.json)。改一次素材或台词，五端一起更新。
 
@@ -250,7 +250,8 @@ sh codex-desktop/install.sh --pets-only
 ### 特性一览
 
 - **四角色深浅双色高对比度配色**：默认 **克劳德大小姐**（古典书房暖琥珀金），随时切换 **Gemini 娘**（星夜紫晶）、**白龙娘 GPT**（翠青极光）与 **DeepSeek 娘**（海蓝星光），全部色板经官方 `make-colors.js` 校验满足 WCAG 对比度。
-- **双模式矢量背景**：从 Codex 同款透明图集提取待机和工作姿势，转换为纯 SVG，每个场景小于 55 KB。背景装饰保持静止。
+- **角色立绘**：人物站在窗口右侧、输入框上方。你发出消息后她开始敲键盘或抚琴，回答完再端起茶杯。Claude 的背景只接受矢量图，所以立绘重新描成了路径，五官描得最细。背景跟随深浅模式，画面静止，不占用 CPU。
+- **原画面板**：点状态条上的 **Panel** 或输入 `/hajimi panel`，侧栏会显示原版立绘。
 - **轻量合成音效 + 实时陪伴状态条 + 侧栏控制面板**：内置角色专属轻柔环境底噪与交互提示音（发送/调用工具/压缩/完成/提问/报错/点击），输入栏上方 `AbovePrompt` 状态条随 `session.start` / `prompt.submit` / `tool.call` / `turn.complete` 实时变化台词，并提供可交互侧栏控制面板 `Pane`。
 
 ![Claude Desktop backdrops](./docs/claude-backdrops.webp)
@@ -267,8 +268,8 @@ claude plugin test ./claude-desktop
 ```
 
 重启 Claude Desktop 或打开新会话后即可使用 `/hajimi` 指令：
-- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` / `/hajimi deepseek` — 切换当前角色配色、矢量背景与音效
-- `/hajimi panel` — 打开侧栏交互控制面板
+- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` / `/hajimi deepseek` — 切换当前角色、配色与音效
+- `/hajimi panel` — 打开侧栏面板，查看原版立绘并调整设置
 - `/hajimi sound` — 开关轻柔合成环境音与提示音
 - `/hajimi band` — 显示或隐藏输入栏上方的陪伴状态条
 - `/hajimi off` — 立即恢复 Claude 默认原生主题

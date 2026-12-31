@@ -39,7 +39,7 @@ Every scene has an action of its own. Keys really go down while she types.
 | **DeepSeek Harness** | 4 | ✓ | ✓ | ✓ | ✓ | `sh deepseek-harness/install.sh` |
 | **Antigravity** | Gemini-chan | Element colours | ✓ | Status bubble | ✓ | [Clone into the plugin folder](#install-for-antigravity) |
 | **Codex Desktop** | 4 pets | Pick in settings | 11 pet actions | — | ✓ | `sh codex-desktop/install.sh` |
-| **Claude Desktop / Code** | 4 | `/hajimi` command | Vector backdrop | Status band | ✓ | `sh claude-desktop/install.sh` |
+| **Claude Desktop / Code** | 4 | `/hajimi` command | Vector portraits, idle and at work | Status band | ✓ | `sh claude-desktop/install.sh` |
 
 All clients read the same [cast table](./assets/atlas/cast.json) and [shared atlas](./assets/atlas/layout.json). Change a picture or a caption once and all five update together.
 
@@ -250,7 +250,8 @@ Official native Mod plugin (`hajimi-ai-theme`) for **Claude Desktop** and **Clau
 ### Highlights
 
 - **4 Dual-Mode (Dark & Light) Character Palettes**: **Claude-ojousama** *(default, warm amber-gold classical library)*, **Gemini-chan** *(starlight observatory violet-magenta)*, **White-Dragon GPT-chan** *(emerald aurora cloud pavilion)*, and **DeepSeek-chan** *(moonlit marine observatory)* — every token generated via official `make-colors.js` with full WCAG contrast compliance.
-- **Vector backdrops** use idle and working poses traced from the shared Codex companion sheets. Each static SVG scene stays below 55 KB and contains no external images.
+- **Portraits**: the character stands at the right edge, above the message box. She starts typing or playing when you send a message and picks up her tea again once the answer is there. Claude's backdrop takes vector art only, so the portraits are redrawn as paths, finest around the face. The room follows light and dark mode. The picture is still and costs no CPU.
+- **Original artwork in the panel**: **Panel** on the status band, or `/hajimi panel`, shows the original portrait.
 - **Synthesized Calm Soundscapes & Live Companion UI**: Gentle character-specific ambient loops + event cues (`send` / `tool` / `compact` / `done` / `ask` / `error` / `click`), live `AbovePrompt` companion status strip reacting to `session.start` / `prompt.submit` / `tool.call` / `turn.complete`, and an interactive docked `Pane` control center.
 
 ![Claude Desktop backdrops](./docs/claude-backdrops.webp)
@@ -267,8 +268,8 @@ claude plugin test ./claude-desktop
 ```
 
 Open a new session (or restart Claude Desktop) and use `/hajimi`:
-- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` / `/hajimi deepseek` — Switch active character palette, vector backdrop, and soundscape
-- `/hajimi panel` — Open the interactive docked control center pane
+- `/hajimi claude` / `/hajimi gemini` / `/hajimi gpt` / `/hajimi deepseek` — Switch the character, palette and soundscape
+- `/hajimi panel` — Open the side panel with the original portrait and the settings
 - `/hajimi sound` — Toggle calm synthesized ambience & cues
 - `/hajimi band` — Toggle the `AbovePrompt` companion status strip
 - `/hajimi off` — Restore Claude's default theme immediately
